@@ -21,6 +21,19 @@ dialog{width:min(460px,94%);border:1px solid #49425e;background:#171421;border-r
 header{height:auto;min-height:80px;padding:10px 0}#cloud{margin-left:auto}#identity{overflow-wrap:anywhere}@media(max-width:420px){header strong{font-size:16px}header a,#cloud{font-size:12px}#cloud{padding:6px}}
 .where{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:12px;color:#d2cbe4;margin:10px 0;line-height:1.6}.service{border-radius:5px;padding:2px 6px;font-size:11px;font-weight:650}.service.N{background:#441b2b;color:#ff9ca9}.service.C{background:#42291f;color:#ffb278}.service.P{background:#162e47;color:#8ad9ff}.region{display:flex;align-items:center;flex-wrap:wrap;gap:10px;color:#b8b3cc;font-size:12px;margin:0 0 18px}.region select{font-size:13px;min-height:36px;padding:7px 10px}#spot .where{width:fit-content;background:#110f1dc9;padding:6px 10px;border-radius:9px;margin:14px 0 0}
 .score{display:inline-flex;align-items:center;gap:4px;color:#ffdc85;background:#161321f5;padding:4px 8px;border:1px solid #ffdc8544;border-radius:8px;font:700 13px/1.4 system-ui;letter-spacing:0;white-space:nowrap;font-variant-numeric:tabular-nums}h1 .score,h2 .score,h3 .score{vertical-align:middle;margin-left:6px}h3 .score{font-size:12px;padding:0;background:none;border:none}
+#grid{grid-auto-rows:1fr}
+article{display:flex;flex-direction:column;container-type:inline-size}
+article>button:first-child{flex:none}
+article h3{display:flex;align-items:baseline;height:2.8em;gap:5px}
+.titleText{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-width:0}
+article h3 .score{margin:0;flex:none}
+article p{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+article .where{min-height:49px;align-content:flex-start;margin:2px 0 8px}
+article>.row{margin-top:auto;flex-wrap:nowrap}
+article>.row button{min-width:0;padding-inline:2px;white-space:nowrap}
+@container (max-width:210px){article h3{font-size:14px}article>.row button{font-size:12px}}
+@container (max-width:165px){article>.row button{font-size:11px}.service{font-size:10px;padding-inline:4px}}
+@media(max-width:340px){#grid{grid-template-columns:1fr}}
 </style>
 <main>
 <header><strong><span>雲</span> KUMO</strong><button id="cloud">Sign in</button><a href="./">← Project hub</a></header>
@@ -391,9 +404,11 @@ function render(){
  for(const a of rows){
  const card=document.createElement('article')
  const label=a.date?when(a.date):a.status||'#'+String(picks.findIndex(x=>x.id===a.id)+1).padStart(2,'0')
- card.innerHTML='<button><div class="poster">'+esc(a.title.slice(0,2))+'<em>'+esc(label==='#00'?a.genre:label)+'</em></div><h3>'+esc(a.title)+'</h3><p>'+esc(a.genre)+' · '+(a.n||0)+' / '+(a.total||'?')+' ep</p><progress value="'+(a.n||0)+'" max="'+(a.total||Math.max(1,a.n||0))+'"></progress></button><div class="row"></div>'
+ card.innerHTML='<button><div class="poster">'+esc(a.title.slice(0,2))+'<em>'+esc(label==='#00'?a.genre:label)+'</em></div><h3><span class="titleText" title="'+esc(a.title)+'">'+esc(a.title)+'</span></h3><p>'+esc(a.genre)+' · '+(a.n||0)+' / '+(a.total||'?')+' ep</p><progress value="'+(a.n||0)+'" max="'+(a.total||Math.max(1,a.n||0))+'"></progress></button><div class="row"></div>'
  const image=new Image();image.alt='';image.loading='lazy';image.referrerPolicy='no-referrer';image.onerror=()=>image.remove();image.src=a.img;card.querySelector('em').before(image)
- card.querySelector('h3').append(rating(a))
+ const cardScore=rating(a)
+ cardScore.textContent=cardScore.textContent.replace('/10','')
+ card.querySelector('h3').append(cardScore)
  card.firstChild.onclick=()=>openLog(a)
  if(a.status==='Watched')btn(card.lastChild,'✓ Watched · Edit',()=>openLog(a))
  else{
