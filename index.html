@@ -39,7 +39,7 @@ dialog{background:#10151e;color:white;border:1px solid #364353;border-radius:18p
 <script>
 // Public defaults. Set url to a published address to activate a card.
 const defaults = [
- ['Orbit','App','Task planner',''],
+ ['Kumo','App','Anime tracker',new URL('anime.html',location.href).href],
  ['Prism','Website','Creative portfolio',''],
  ['Pulse','App','Analytics dashboard',''],
  ['Vertex','Website','Product landing page',''],
@@ -96,6 +96,13 @@ function paint(canvas,index){
 let projects=defaults,filter='All',editing=-1
 const key='gert.projects.v1',dialog=$('dialog'),form=$('form')
 try{projects=JSON.parse(localStorage.getItem(key))??defaults}catch{}
+// Preserve locally edited projects when introducing the tracker.
+if(!projects.some(p=>p[3]===defaults[0][3])&&!localStorageSafe()){
+ projects=[defaults[0],...projects.filter(p=>JSON.stringify(p)!=='["Orbit","App","Task planner",""]')]
+}
+function localStorageSafe(){
+ try{return localStorage.getItem('gert.kumo.edited')==='yes'}catch{return false}
+}
 function edit(i){
  editing=i
  const [name,type,desc,url]=projects[i]||['',filter==='Websites'?'Website':'App','','']
@@ -120,8 +127,13 @@ function render(){
   find('h2').textContent=name;find('p').textContent=desc
   find('button').ariaLabel='Edit '+name;find('button').onclick=()=>edit(i)
   if(/^https?:\/\//i.test(url)){
+   if(url===new URL('anime.html',location.href).href){
+    find('.art').style.background='linear-gradient(135deg,#321946,#a34778)'
+    find('.art').style.cursor='pointer'
+    find('.art').onclick=()=>location.assign(url)
+   }
    find('button').className='edit'
-   const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.ariaLabel='Open '+name
+   const a=document.createElement('a');a.href=url;a.target=url===new URL('anime.html',location.href).href?'_self':'_blank';a.rel='noopener noreferrer';a.ariaLabel='Open '+name
    a.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>';find('.info').append(a)
   }
   grid.append(card)
@@ -136,6 +148,7 @@ function select(value){
 }
 function save(next){
  try{localStorage.setItem(key,JSON.stringify(next))}catch{alert('Enable browser storage to save changes.');return}
+ if(projects[editing]?.[3]===defaults[0][3])localStorage.setItem('gert.kumo.edited','yes')
  projects=next;dialog.close();select('All')
 }
 form.onsubmit=e=>{
