@@ -19,7 +19,7 @@ dialog{width:min(460px,94%);border:1px solid #49425e;background:#171421;border-r
 @media(max-width:760px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}#feature:before{background:linear-gradient(90deg,#191529dc,transparent),linear-gradient(0deg,#191529cc,transparent)}#stats{gap:12px;font-size:12px}}
 @media(max-width:580px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}nav button{font-size:12px;padding:6px}#stats{display:grid;grid-template-columns:1fr 1fr}#feature{padding-top:110px;align-items:end}#feature:before{background:linear-gradient(0deg,#181325 5%,#181325bc 55%,transparent)}svg{height:80%;width:175%;left:-65%}header{height:66px}input[type=search]{width:100%}article .row button{font-size:12px;padding:5px}#feature button{font-size:13px;padding:9px}}
 header{height:auto;min-height:80px;padding:10px 0}#cloud{margin-left:auto}#identity{overflow-wrap:anywhere}@media(max-width:420px){header strong{font-size:16px}header a,#cloud{font-size:12px}#cloud{padding:6px}}
-.where{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:12px;color:#d2cbe4;margin:10px 0;line-height:1.6}.where:hover{color:white;text-decoration:underline}.service{border-radius:5px;padding:2px 6px;font-size:11px;font-weight:650}.service.N{background:#441b2b;color:#ff9ca9}.service.C{background:#42291f;color:#ffb278}.service.P{background:#162e47;color:#8ad9ff}.region{display:flex;align-items:center;flex-wrap:wrap;gap:10px;color:#b8b3cc;font-size:12px;margin:0 0 18px}.region select{font-size:13px;min-height:36px;padding:7px 10px}#spot .where{width:fit-content;background:#110f1dc9;padding:6px 10px;border-radius:9px;margin:14px 0 0}
+.where{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:12px;color:#d2cbe4;margin:10px 0;line-height:1.6}.service{border-radius:5px;padding:2px 6px;font-size:11px;font-weight:650}.service.N{background:#441b2b;color:#ff9ca9}.service.C{background:#42291f;color:#ffb278}.service.P{background:#162e47;color:#8ad9ff}.region{display:flex;align-items:center;flex-wrap:wrap;gap:10px;color:#b8b3cc;font-size:12px;margin:0 0 18px}.region select{font-size:13px;min-height:36px;padding:7px 10px}#spot .where{width:fit-content;background:#110f1dc9;padding:6px 10px;border-radius:9px;margin:14px 0 0}
 </style>
 <main>
 <header><strong><span>雲</span> KUMO</strong><button id="cloud">Sign in</button><a href="./">← Project hub</a></header>
@@ -38,7 +38,7 @@ header{height:auto;min-height:80px;padding:10px 0}#cloud{margin-left:auto}#ident
 <div id="spot"></div></section>
 <div id="stats"></div>
 <div class="row spread tools"><nav></nav><input id="query" type="search" placeholder="Search anime…" aria-label="Search anime"></div>
-<div class="region"><select id="provider" aria-label="Filter by streaming service"><option value="">All services</option><option value="N">Netflix</option><option value="C">Crunchyroll</option><option value="P">Prime Video</option></select><span>South Africa · JustWatch listings checked 22 Dec 2026 · Select a badge to check seasons and current availability.</span></div>
+<div class="region"><select id="provider" aria-label="Filter by streaming service"><option value="">All services</option><option value="N">Netflix</option><option value="C">Crunchyroll</option><option value="P">Prime Video</option></select><span>South Africa · Checked 22 Dec 2026 · Availability varies by season.</span></div>
 <div id="notice" role="status"></div><section id="grid"></section>
 <footer class="row spread"><span><span id="storage">Saved on this browser</span> · Covers via <a href="https://myanimelist.net/">MyAnimeList</a> · Search via <a href="https://jikan.moe/">Jikan</a></span><div class="row"><button id="backup">Export list</button><button id="restore">Import list</button><input hidden type="file" id="file" accept=".json"></div></footer>
 </main>
@@ -77,7 +77,22 @@ const picks=[
 [32182,'Mob Psycho 100',12,'Supernatural','8/80356','A psychic teenager wants a normal life more than he wants power.'],
 [1,'Cowboy Bebop',26,'Sci-fi','4/19644','Bounty hunters drift through space to a jazz soundtrack.'],
 [20583,'Haikyu!!',25,'Sports','7/76014','Two rivals have to learn to share a volleyball court.'],
-[32281,'Your Name',1,'Film','5/87048','Two teenagers wake up in each other’s lives. A complete story for one evening.']
+[32281,'Your Name',1,'Film','5/87048','Two teenagers wake up in each other’s lives. A complete story for one evening.'],
+[11757,"Sword Art Online",25,"Adventure","11/39717","Clearing 100 floors is the only way out of a virtual world where every battle counts."],
+[37430,"That Time I Got Reincarnated as a Slime",24,"Fantasy","1069/123309","A humble slime gains skills and builds a nation by bringing rival monsters together."],
+[29803,"Overlord",13,"Fantasy","1945/136600","A guild leader stays online past shutdown and finds his loyal NPCs have minds of their own."],
+[17265,"Log Horizon",25,"Strategy","5/84004","A strategist must turn thousands of stranded MMO players into a functioning society."],
+[31964,"My Hero Academia",13,"Action","10/78745","A powerless student gets a shot at hero school and a power he can barely control."],
+[35790,"The Rising of the Shield Hero",25,"Fantasy","1490/101365","A summoned hero with only a shield must rebuild his reputation and his party."],
+[44511,"Chainsaw Man",12,"Action","1806/126216","A debt collector merges with his chainsaw companion and joins a devil-hunting unit."],
+[52588,"Kaiju No. 8",12,"Action","1370/140362","A monster cleanup worker gets another chance at his dream job after a startling transformation."],
+[52034,"Oshi no Ko",11,"Drama","1812/134736","A pair of twins uncover the secrets behind the idol industry."],
+[50265,"Spy x Family",12,"Comedy","1441/122795","A spy assembles a pretend family, unaware that his daughter can read minds."],
+[38691,"Dr. Stone",24,"Sci-fi","1613/102576","A science prodigy uses inventions to rebuild civilisation after humanity turns to stone."],
+[54492,"The Apothecary Diaries",24,"Mystery","1708/138033","An apothecary follows clues through palace gossip and mysterious illnesses."],
+[40834,"Ranking of Kings",23,"Adventure","1347/117616","A young prince and a shadow make an unlikely team on the road to the throne."],
+[49596,"Blue Lock",24,"Sports","1258/126929","A radical training programme pits ambitious footballers against one another to find the ultimate striker."],
+[31240,"Re:Zero − Starting Life in Another World",25,"Fantasy","1522/128039","A time loop gives Subaru a chance to save his friends if he can work out what went wrong."]
 ].map(([id,title,total,genre,path,desc])=>({id,title,total,genre,desc,img:'https://cdn.myanimelist.net/images/anime/'+path+'.jpg'}))
 const $=s=>document.querySelector(s),key='kumo.v1',dialog=$('dialog'),statusBox=$('#status'),ep=$('#ep'),dateBox=$('#date')
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -215,86 +230,52 @@ function advance(a){
  const n=(a.n||0)+1
  update(a,n,n===a.total?'Watched':'Watching',a.date&&new Date(a.date)>new Date()?a.date:'')
 }
-// Series-level South African listings checked on JustWatch, 22 Dec 2026.
+// South African series availability, December 2026
 const listings={
- "1": [
-  "cowboy-bebop-1998",
-  "NC"
- ],
- "1535": [
-  "death-note",
-  "NC"
- ],
- "5114": [
-  "fullmetal-alchemist-brotherhood",
-  "NC"
- ],
- "9253": [
-  "steins-gate",
-  "C"
- ],
- "11061": [
-  "hunter-x-hunter",
-  "NC"
- ],
- "16498": [
-  "attack-on-titan",
-  "C"
- ],
- "20583": [
-  "haikyu",
-  "C"
- ],
- "30276": [
-  "one-punch-man",
-  "NC"
- ],
- "32182": [
-  "mob-psycho-100-2016",
-  "NC"
- ],
- "32281": [
-  "your-name",
-  ""
- ],
- "37521": [
-  "vinland-saga",
-  "NCP"
- ],
- "38000": [
-  "demon-slayer-kimetsu-no-yaiba",
-  "NCP"
- ],
- "40748": [
-  "jujutsu-kaisen",
-  "NCP"
- ],
- "52211": [
-  "solo-leveling",
-  "C"
- ],
- "52299": [
-  "frieren-beyond-journeys-end",
-  "NC"
- ]
+ "1": "NC",
+ "1535": "NC",
+ "5114": "NC",
+ "9253": "C",
+ "11061": "NC",
+ "11757": "N",
+ "16498": "C",
+ "17265": "C",
+ "20583": "C",
+ "29803": "NC",
+ "30276": "NC",
+ "31240": "C",
+ "31964": "NC",
+ "32182": "NC",
+ "32281": "",
+ "35790": "NC",
+ "37430": "NC",
+ "37521": "NCP",
+ "38000": "NCP",
+ "38691": "C",
+ "40748": "NCP",
+ "40834": "C",
+ "44511": "C",
+ "49596": "NC",
+ "50265": "NC",
+ "52034": "NC",
+ "52211": "C",
+ "52299": "NC",
+ "52588": "C",
+ "54492": "NC"
 }
 const services={N:'Netflix',C:'Crunchyroll',P:'Prime Video'}
 function where(a){
- const listing=listings[a.id]
- const path=listing?(a.id===32281?'movie/':'tv-series/')+listing[0]:'search?q='+encodeURIComponent(a.title)
- const link=document.createElement('a')
- link.href='https://www.justwatch.com/za/'+path
- link.target='_blank';link.rel='noopener noreferrer';link.className='where'
- link.title='Check '+a.title+' on JustWatch South Africa'
- const codes=listing?.[1]||''
- for(const code of codes){
+ const badges=document.createElement('span')
+ badges.className='where'
+ const codes=listings[a.id]
+ for(const code of codes||''){
   const item=document.createElement('span')
-  item.className='service '+code;item.textContent=services[code];link.append(item)
+  item.className='service '+code
+  item.textContent=services[code]
+  badges.append(item)
  }
- if(!codes)link.append(listing?'No SA stream listed':'Check SA availability')
- link.append(' ↗')
- link.setAttribute('aria-label',link.title+' '+link.textContent)
- return link
+ if(!codes)badges.textContent=codes===''?'No SA stream listed':'Availability unverified'
+ return badges
 }
 $('#provider').onchange=render
 function openLog(a,schedule=false){
@@ -332,7 +313,7 @@ function render(){
  const q=$('#query').value.trim().toLowerCase()
  let rows=q?pool.filter(a=>a.title.toLowerCase().includes(q)||results.some(x=>x.id===a.id)):({'Top picks':picks.map(a=>log[a.id]||a),'My list':all,Watching:watch,Schedule:dates,Watched:done})[tab]
  const provider=$('#provider').value
- if(provider)rows=rows.filter(a=>listings[a.id]?.[1].includes(provider))
+ if(provider)rows=rows.filter(a=>listings[a.id]?.includes(provider))
  const feature=dates[0]||watch[0]||picks.find(a=>!log[a.id])||all[0]||picks[0]
  const spot=$('#spot')
  spot.innerHTML='<small>'+ (feature.date?'Scheduled · '+when(feature.date):feature.status==='Watching'?'Continue · Episode '+(feature.n+1):'Spotlight · '+esc(feature.genre))+'</small><h1>'+esc(feature.title)+'</h1><p>'+esc(feature.desc)+'</p><div class="row"></div>'
