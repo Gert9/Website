@@ -19,6 +19,7 @@ dialog{width:min(460px,94%);border:1px solid #49425e;background:#171421;border-r
 @media(max-width:760px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}#feature:before{background:linear-gradient(90deg,#191529dc,transparent),linear-gradient(0deg,#191529cc,transparent)}#stats{gap:12px;font-size:12px}}
 @media(max-width:580px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}nav button{font-size:12px;padding:6px}#stats{display:grid;grid-template-columns:1fr 1fr}#feature{padding-top:110px;align-items:end}#feature:before{background:linear-gradient(0deg,#181325 5%,#181325bc 55%,transparent)}svg{height:80%;width:175%;left:-65%}header{height:66px}input[type=search]{width:100%}article .row button{font-size:12px;padding:5px}#feature button{font-size:13px;padding:9px}}
 header{height:auto;min-height:80px;padding:10px 0}#cloud{margin-left:auto}#identity{overflow-wrap:anywhere}@media(max-width:420px){header strong{font-size:16px}header a,#cloud{font-size:12px}#cloud{padding:6px}}
+.where{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:12px;color:#d2cbe4;margin:10px 0;line-height:1.6}.where:hover{color:white;text-decoration:underline}.service{border-radius:5px;padding:2px 6px;font-size:11px;font-weight:650}.service.N{background:#441b2b;color:#ff9ca9}.service.C{background:#42291f;color:#ffb278}.service.P{background:#162e47;color:#8ad9ff}.region{display:flex;align-items:center;flex-wrap:wrap;gap:10px;color:#b8b3cc;font-size:12px;margin:0 0 18px}.region select{font-size:13px;min-height:36px;padding:7px 10px}#spot .where{width:fit-content;background:#110f1dc9;padding:6px 10px;border-radius:9px;margin:14px 0 0}
 </style>
 <main>
 <header><strong><span>雲</span> KUMO</strong><button id="cloud">Sign in</button><a href="./">← Project hub</a></header>
@@ -37,6 +38,7 @@ header{height:auto;min-height:80px;padding:10px 0}#cloud{margin-left:auto}#ident
 <div id="spot"></div></section>
 <div id="stats"></div>
 <div class="row spread tools"><nav></nav><input id="query" type="search" placeholder="Search anime…" aria-label="Search anime"></div>
+<div class="region"><select id="provider" aria-label="Filter by streaming service"><option value="">All services</option><option value="N">Netflix</option><option value="C">Crunchyroll</option><option value="P">Prime Video</option></select><span>South Africa · JustWatch listings checked 22 Dec 2026 · Select a badge to check seasons and current availability.</span></div>
 <div id="notice" role="status"></div><section id="grid"></section>
 <footer class="row spread"><span><span id="storage">Saved on this browser</span> · Covers via <a href="https://myanimelist.net/">MyAnimeList</a> · Search via <a href="https://jikan.moe/">Jikan</a></span><div class="row"><button id="backup">Export list</button><button id="restore">Import list</button><input hidden type="file" id="file" accept=".json"></div></footer>
 </main>
@@ -213,10 +215,94 @@ function advance(a){
  const n=(a.n||0)+1
  update(a,n,n===a.total?'Watched':'Watching',a.date&&new Date(a.date)>new Date()?a.date:'')
 }
+// Series-level South African listings checked on JustWatch, 22 Dec 2026.
+const listings={
+ "1": [
+  "cowboy-bebop-1998",
+  "NC"
+ ],
+ "1535": [
+  "death-note",
+  "NC"
+ ],
+ "5114": [
+  "fullmetal-alchemist-brotherhood",
+  "NC"
+ ],
+ "9253": [
+  "steins-gate",
+  "C"
+ ],
+ "11061": [
+  "hunter-x-hunter",
+  "NC"
+ ],
+ "16498": [
+  "attack-on-titan",
+  "C"
+ ],
+ "20583": [
+  "haikyu",
+  "C"
+ ],
+ "30276": [
+  "one-punch-man",
+  "NC"
+ ],
+ "32182": [
+  "mob-psycho-100-2016",
+  "NC"
+ ],
+ "32281": [
+  "your-name",
+  ""
+ ],
+ "37521": [
+  "vinland-saga",
+  "NCP"
+ ],
+ "38000": [
+  "demon-slayer-kimetsu-no-yaiba",
+  "NCP"
+ ],
+ "40748": [
+  "jujutsu-kaisen",
+  "NCP"
+ ],
+ "52211": [
+  "solo-leveling",
+  "C"
+ ],
+ "52299": [
+  "frieren-beyond-journeys-end",
+  "NC"
+ ]
+}
+const services={N:'Netflix',C:'Crunchyroll',P:'Prime Video'}
+function where(a){
+ const listing=listings[a.id]
+ const path=listing?(a.id===32281?'movie/':'tv-series/')+listing[0]:'search?q='+encodeURIComponent(a.title)
+ const link=document.createElement('a')
+ link.href='https://www.justwatch.com/za/'+path
+ link.target='_blank';link.rel='noopener noreferrer';link.className='where'
+ link.title='Check '+a.title+' on JustWatch South Africa'
+ const codes=listing?.[1]||''
+ for(const code of codes){
+  const item=document.createElement('span')
+  item.className='service '+code;item.textContent=services[code];link.append(item)
+ }
+ if(!codes)link.append(listing?'No SA stream listed':'Check SA availability')
+ link.append(' ↗')
+ link.setAttribute('aria-label',link.title+' '+link.textContent)
+ return link
+}
+$('#provider').onchange=render
 function openLog(a,schedule=false){
  selected=a
  $('h2').textContent=a.title
  $('#blurb').textContent=a.desc+' · '+(a.total||'Unknown')+' episodes'
+ $('#blurb').querySelector('.where')?.remove()
+ $('#blurb').append(where(a))
  ep.max=a.total||100000;ep.value=a.n||0
  statusBox.value=a.status||'Plan to watch'
  dateBox.value=a.date||''
@@ -244,18 +330,21 @@ function render(){
  const all=Object.values(log).sort((a,b)=>b.updated-a.updated),watch=all.filter(a=>a.status==='Watching'),done=all.filter(a=>a.status==='Watched'),dates=all.filter(a=>a.date).sort((a,b)=>a.date.localeCompare(b.date))
  const pool=Array.from(new Map([...picks,...all,...results].map(a=>[a.id,log[a.id]||a])).values())
  const q=$('#query').value.trim().toLowerCase()
- const rows=q?pool.filter(a=>a.title.toLowerCase().includes(q)||results.some(x=>x.id===a.id)):({'Top picks':picks.map(a=>log[a.id]||a),'My list':all,Watching:watch,Schedule:dates,Watched:done})[tab]
+ let rows=q?pool.filter(a=>a.title.toLowerCase().includes(q)||results.some(x=>x.id===a.id)):({'Top picks':picks.map(a=>log[a.id]||a),'My list':all,Watching:watch,Schedule:dates,Watched:done})[tab]
+ const provider=$('#provider').value
+ if(provider)rows=rows.filter(a=>listings[a.id]?.[1].includes(provider))
  const feature=dates[0]||watch[0]||picks.find(a=>!log[a.id])||all[0]||picks[0]
  const spot=$('#spot')
  spot.innerHTML='<small>'+ (feature.date?'Scheduled · '+when(feature.date):feature.status==='Watching'?'Continue · Episode '+(feature.n+1):'Spotlight · '+esc(feature.genre))+'</small><h1>'+esc(feature.title)+'</h1><p>'+esc(feature.desc)+'</p><div class="row"></div>'
  const actions=spot.lastElementChild
  btn(actions,feature.status==='Watched'?'Edit progress':'✓  Log episode '+((feature.n||0)+1),()=>feature.status==='Watched'?openLog(feature):advance(feature),'hot')
  if(feature.status!=='Watched')btn(actions,feature.date?'Reschedule':'+ Schedule',()=>openLog(feature,true))
+ spot.append(where(feature))
  $('#stats').innerHTML=[[watch.length,'Watching'],[dates.length,'Scheduled'],[done.length,'Watched'],[all.reduce((n,a)=>n+a.n,0),'Episodes seen']].map(([n,t])=>'<span><b>'+n+'</b> '+t+'</span>').join('')
  $('nav').replaceChildren()
  for(const t of ['Top picks','My list','Watching','Schedule','Watched'])btn($('nav'),t,()=>{tab=t;$('#query').value='';search()},!q&&tab===t?'active':'')
  const grid=$('#grid');grid.replaceChildren()
- if(!rows.length)grid.innerHTML='<p style="grid-column:1/-1">'+(q?'No matches in your library.':tab==='Schedule'?'Choose Schedule on a title and set your next viewing time.':'Pick a title from Top picks or search to start tracking.')+'</p>'
+ if(!rows.length)grid.innerHTML='<p style="grid-column:1/-1">'+(provider?'No confirmed matches here. Choose All services to check other titles.':q?'No matches in your library.':tab==='Schedule'?'Choose Schedule on a title and set your next viewing time.':'Pick a title from Top picks or search to start tracking.')+'</p>'
  for(const a of rows){
  const card=document.createElement('article')
  const label=a.date?when(a.date):a.status||'#'+String(picks.findIndex(x=>x.id===a.id)+1).padStart(2,'0')
@@ -267,6 +356,7 @@ function render(){
  btn(card.lastChild,a.date?'Edit date':'Schedule',()=>openLog(a,true))
  btn(card.lastChild,a.status==='Watching'?'+1 ep':'✓ Watched',()=>a.status==='Watching'?advance(a):update(a,a.total||0,'Watched'))
  }
+ card.lastChild.before(where(a))
  grid.append(card)
  }
 }
