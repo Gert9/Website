@@ -18,9 +18,10 @@ dialog{width:min(460px,94%);border:1px solid #49425e;background:#171421;border-r
 @media(max-width:1000px){#grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:760px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}#feature:before{background:linear-gradient(90deg,#191529dc,transparent),linear-gradient(0deg,#191529cc,transparent)}#stats{gap:12px;font-size:12px}}
 @media(max-width:580px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}nav button{font-size:12px;padding:6px}#stats{display:grid;grid-template-columns:1fr 1fr}#feature{padding-top:110px;align-items:end}#feature:before{background:linear-gradient(0deg,#181325 5%,#181325bc 55%,transparent)}svg{height:80%;width:175%;left:-65%}header{height:66px}input[type=search]{width:100%}article .row button{font-size:12px;padding:5px}#feature button{font-size:13px;padding:9px}}
+header{height:auto;min-height:80px;padding:10px 0}#cloud{margin-left:auto}#identity{overflow-wrap:anywhere}@media(max-width:420px){header strong{font-size:16px}header a,#cloud{font-size:12px}#cloud{padding:6px}}
 </style>
 <main>
-<header><strong><span>雲</span> KUMO</strong><a href="./">← Project hub</a></header>
+<header><strong><span>雲</span> KUMO</strong><button id="cloud">Sign in</button><a href="./">← Project hub</a></header>
 <section id="feature">
 <svg viewBox="0 0 1200 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#473685"/><stop offset=".58" stop-color="#fb789b"/><stop offset="1" stop-color="#ffce94"/></linearGradient><radialGradient id="glow"><stop stop-color="#ffcb8e"/><stop offset="1" stop-color="#ff928e" stop-opacity="0"/></radialGradient></defs>
@@ -37,13 +38,27 @@ dialog{width:min(460px,94%);border:1px solid #49425e;background:#171421;border-r
 <div id="stats"></div>
 <div class="row spread tools"><nav></nav><input id="query" type="search" placeholder="Search anime…" aria-label="Search anime"></div>
 <div id="notice" role="status"></div><section id="grid"></section>
-<footer class="row spread"><span>Saved on this browser · Covers via <a href="https://myanimelist.net/">MyAnimeList</a> · Search via <a href="https://jikan.moe/">Jikan</a></span><div class="row"><button id="backup">Export list</button><button id="restore">Import list</button><input hidden type="file" id="file" accept=".json"></div></footer>
+<footer class="row spread"><span><span id="storage">Saved on this browser</span> · Covers via <a href="https://myanimelist.net/">MyAnimeList</a> · Search via <a href="https://jikan.moe/">Jikan</a></span><div class="row"><button id="backup">Export list</button><button id="restore">Import list</button><input hidden type="file" id="file" accept=".json"></div></footer>
 </main>
 <dialog><form><div class="row spread"><small>Watch log</small><button type="button" id="close" aria-label="Close">✕</button></div><h2></h2><p id="blurb"></p>
 <label>Status<select id="status"><option>Plan to watch</option><option>Watching</option><option>Watched</option><option>On hold</option></select></label>
 <label>Episodes completed<input id="ep" type="number" min="0" required></label>
 <label>Next session (local time)<input id="date" type="datetime-local"></label>
 <div class="row spread"><button type="button" id="clear">Reset entry</button><button class="hot">Save progress</button></div></form></dialog>
+<dialog id="account">
+<div class="row spread"><small>Cloud sync</small><button id="dismiss" aria-label="Close account">✕</button></div>
+<form id="credentials">
+<h2>Keep your place</h2>
+<p>Use the same account across devices. Your browser list stays separate until you copy it.</p>
+<label>Email<input id="email" type="email" autocomplete="email" required></label>
+<label>Password<input id="password" type="password" autocomplete="current-password" minlength="8" required></label>
+<div class="row"><button class="hot">Sign in</button><button id="signup">Create account</button></div>
+</form>
+<div id="signed" hidden><p id="identity"></p><p>Copy your existing browser list after the first successful sync. The original stays on this device.</p>
+<div class="row"><button id="migrate">Copy local list</button><button id="retry">Sync now</button><button id="logout">Sign out</button></div></div>
+<p id="message" role="status"></p>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" integrity="sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT" crossorigin="anonymous"></script>
 <script>
 const picks=[
 [52299,'Frieren: Beyond Journey’s End',28,'Fantasy','1015/138006','An elf retraces a legendary journey to understand the friends she outlived. A quiet adventure with spectacular magic.'],
@@ -66,9 +81,128 @@ const $=s=>document.querySelector(s),key='kumo.v1',dialog=$('dialog'),statusBox=
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 let log={},tab='Top picks',selected,results=[],timer,sequence=0
 try{log=JSON.parse(localStorage.getItem(key))||{}}catch{}
+const config=['https://ropfyharqvplfpgdnopv.supabase.co','sb_publishable_DRkDBwWbZtn7-LXkLwawZw_w8Gb9iLf']
+const client=window.supabase?.createClient(...config)
+const account=$('#account'),badge=$('#cloud'),message=$('#message')
+let uid='',pending={},baseline=JSON.stringify(log),busy=false,generation=0
+function cache(){
+ try{
+  if(uid)localStorage.setItem(key+'.'+uid,JSON.stringify({log,pending}))
+  else localStorage.setItem(key,JSON.stringify(log))
+ }catch{alert('Browser storage unavailable. Export your list before leaving.')}
+ baseline=JSON.stringify(log)
+}
 function persist(){
- try{localStorage.setItem(key,JSON.stringify(log))}catch{alert('Storage unavailable. Export your list before leaving.')}
- render()
+ if(uid){
+  const before=JSON.parse(baseline)
+  for(const id of new Set([...Object.keys(before),...Object.keys(log)])){
+   if(JSON.stringify(before[id])!==JSON.stringify(log[id])){
+    pending[id]={anime_id:+id,modified:Math.max(Date.now(),(pending[id]?.modified||0)+1),entry:log[id]||null}
+   }
+  }
+ }
+ cache();render();sync()
+}
+function valid(data){
+ return data&&typeof data==='object'&&!Array.isArray(data)&&Object.entries(data).every(([id,a])=>
+  a&&Number.isSafeInteger(a.id)&&a.id>0&&String(a.id)===id&&Number.isSafeInteger(a.n)&&a.n>=0&&
+  (a.total===null||Number.isSafeInteger(a.total)&&a.total>=a.n)&&
+  [a.title,a.genre,a.desc,a.img,a.date].every(s=>typeof s==='string')&&
+  (!a.img||a.img.startsWith('https://cdn.myanimelist.net/'))&&
+  (!a.date||!isNaN(Date.parse(a.date)))&&['Watching','Watched','Plan to watch','On hold'].includes(a.status))
+}
+function applyChanges(remote,queue){
+ for(const [id,row] of Object.entries(queue)){
+  if(row.entry)remote[id]=row.entry
+  else delete remote[id]
+ }
+ return remote
+}
+async function sync(){
+ if(!uid||busy||!client)return
+ const epoch=generation,batch={...pending}
+ busy=true;badge.textContent='Syncing…'
+ let again=false
+ try{
+  const {data:session}=await client.auth.getSession()
+  if(epoch!==generation||session.session?.user.id!==uid)throw Error()
+  const response=await fetch(config[0]+'/rest/v1/rpc/kumo_sync',{
+   method:'POST',headers:{apikey:config[1],Authorization:'Bearer '+session.session.access_token,'Content-Type':'application/json'},
+   body:JSON.stringify({changes:Object.values(batch)}),signal:AbortSignal.timeout(15000)
+  })
+  const data=await response.json(),error=response.ok?null:data
+  if(epoch!==generation)return
+  if(error||!valid(data)){
+   message.textContent=error?.code==='PGRST202'?'Database setup pending. Run kumo.sql in Supabase.':'Sync unavailable. Changes stay queued on this device.'
+   badge.textContent='Sync pending';return
+  }
+  for(const id of Object.keys(batch))if(pending[id]===batch[id])delete pending[id]
+  log=applyChanges(data,pending)
+  again=Object.keys(pending).length>0
+  const changed=JSON.stringify(log)!==baseline
+  cache();if(changed)render()
+  $('#migrate').disabled=false;badge.textContent='✓ Synced';message.textContent='Up to date'
+ }catch{
+  if(epoch===generation){badge.textContent='Sync pending';message.textContent='Check your connection and retry.'}
+ }finally{
+  if(epoch===generation){busy=false;if(again)sync()}
+ }
+}
+function changeUser(user){
+ const next=user?.id||''
+ if(uid===next)return
+ $('#migrate').disabled=true;generation++;busy=false;uid=next;log={};pending={}
+ if(dialog.open)dialog.close()
+ try{
+  const local=JSON.parse(localStorage.getItem(uid?key+'.'+uid:key)||'{}')
+  if(uid){log=local.log||{};pending=local.pending||{}}
+  else log=local
+ }catch{}
+ baseline=JSON.stringify(log)
+ $('#credentials').hidden=!!uid;$('#signed').hidden=!uid
+ $('#identity').textContent=user?.email||''
+ $('#storage').textContent=uid?'Private account · Syncs every 30 seconds':'Saved on this browser'
+ badge.textContent=uid?'Syncing…':'Sign in'
+ message.textContent=''
+ render();if(uid)setTimeout(sync,0)
+}
+badge.onclick=()=>account.showModal()
+$('#dismiss').onclick=()=>account.close()
+$('#retry').onclick=sync
+$('#logout').onclick=async()=>{
+ if(Object.keys(pending).length&&!confirm('Unsynced edits will remain cached for this account on this device. Sign out?'))return
+ const {error}=await client.auth.signOut({scope:'local'})
+ if(error)message.textContent=error.message
+}
+$('#migrate').onclick=()=>{
+ const local=JSON.parse(localStorage.getItem(key)||'{}')
+ if(!valid(local))return alert('Local list could not be read.')
+ const missing=Object.entries(local).filter(([id])=>!log[id])
+ if(!missing.length)return alert('No new local titles to copy.')
+ if(confirm('Copy '+missing.length+' titles to this account? Existing titles will be kept.')){
+  Object.assign(log,Object.fromEntries(missing));persist()
+ }
+}
+$('#credentials').onsubmit=async e=>{
+ e.preventDefault()
+ if(!client)return
+ const signup=e.submitter?.id==='signup'
+ const credentials={email:$('#email').value.trim(),password:$('#password').value}
+ message.textContent='Connecting…'
+ try{
+  const {data,error}=signup?await client.auth.signUp(credentials):await client.auth.signInWithPassword(credentials)
+  if(error){message.textContent=error.message;return}
+  $('#password').value=''
+  if(!data.session)message.textContent='Check your email to confirm, then return here and sign in.'
+ }catch{message.textContent='Connection failed. Please retry.'}
+}
+if(client){
+ client.auth.onAuthStateChange((event,session)=>changeUser(session?.user))
+ window.addEventListener('online',sync)
+ window.addEventListener('focus',sync)
+ setInterval(()=>{if(!document.hidden)sync()},30000)
+}else{
+ $('#credentials').hidden=true;message.textContent='Sign-in unavailable. Reload when online.'
 }
 function update(a,n,status,date=''){
  if(status==='Watched'){date='';n=a.total||n}
@@ -160,7 +294,7 @@ $('#restore').onclick=()=>$('#file').click()
 $('#file').onchange=async e=>{
  try{
  const data=JSON.parse(await e.target.files[0].text())
- if(!data||Array.isArray(data)||typeof data!=='object')throw Error()
+ if(!valid(data))throw Error()
  for(const [id,a] of Object.entries(data)){
  if(!Number.isSafeInteger(a.id)||String(a.id)!==id||!Number.isInteger(a.n)||a.n<0||!(a.total===null||Number.isInteger(a.total)&&a.total>=a.n)||![a.title,a.genre,a.desc,a.date,a.img].every(x=>typeof x==='string')||a.img&&!a.img.startsWith('https://cdn.myanimelist.net/')||a.date&&isNaN(Date.parse(a.date))||!['Watching','Watched','On hold','Plan to watch'].includes(a.status))throw Error()
  }
