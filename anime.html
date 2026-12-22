@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kumo · Anime tracker</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c0b14;color:#faf7ff;font:15px/1.5 system-ui,sans-serif;color-scheme:dark;--pink:#ff7697;--line:#322e43}
+main{width:min(1200px,92%);margin:auto}header,.row,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.spread{justify-content:space-between}header{height:80px}strong{font-size:22px;letter-spacing:3px}strong span,b{color:var(--pink)}a{color:#dad6ef;text-decoration:none}button,input,select,.btn{font:inherit;font-size:14px;color:inherit;border:1px solid var(--line);background:#1b1828;border-radius:10px;padding:10px 14px;min-height:42px}button,.btn{cursor:pointer;font-weight:600}button:hover,.btn:hover{border-color:var(--pink)}.hot,nav .active{background:var(--pink);color:#200e1d;border-color:transparent}
+#feature{position:relative;isolation:isolate;overflow:hidden;border-radius:24px;background:#201833;padding:clamp(24px,4vw,55px);min-height:325px;display:flex;align-items:center}
+svg{position:absolute;inset:0;width:100%;height:100%;z-index:-2}#feature:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#191529 4%,#1b162bde 32%,transparent 69%)}
+small{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#ffa8be;font-weight:bold}h1{font-size:clamp(32px,4.5vw,62px);line-height:1.03;letter-spacing:-.05em;margin:14px 0;max-width:620px;overflow-wrap:anywhere}p,footer{color:#b8b3cc}#feature p{max-width:450px;color:#eee5fa;margin:0 0 22px}#feature .row button:not(.hot){background:#20192fe6}
+#stats{display:flex;gap:26px;padding:22px 0;border-bottom:1px solid var(--line);color:#c5bfd9;flex-wrap:wrap}#stats b{font-size:20px;margin-right:5px}
+.tools{margin:28px 0 20px}nav{gap:4px}nav button{background:transparent;border-color:transparent;color:#bdb6d0}input[type=search]{width:min(270px,100%)}
+#grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 18px}article{min-width:0}article>button:first-child{padding:0;width:100%;display:block;text-align:left;background:none;border:none}article:hover h3{color:#ffa6bb}
+.poster{aspect-ratio: .73;position:relative;overflow:hidden;border-radius:15px;background:linear-gradient(145deg,#574279,#241f39 60%,#983b61);display:grid;place-items:center;font-size:42px;font-weight:900}
+img{position:absolute;width:100%;height:100%;object-fit:cover;transition:.3s}article:hover img{transform:scale(1.035)}em{position:absolute;bottom:10px;left:10px;background:#110f1de8;font:600 12px system-ui;padding:5px 9px;border-radius:6px}h3{font-size:16px;margin:12px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}article p{font-size:13px;margin:0 0 9px;font-weight:400}article .row{gap:6px}article .row button{padding:7px;font-size:13px;flex:1}progress{display:block;width:100%;height:5px;accent-color:var(--pink);margin-bottom:12px}
+dialog{width:min(460px,94%);border:1px solid #49425e;background:#171421;border-radius:20px;padding:24px}dialog::backdrop{background:#06040cce}h2{margin:0;overflow-wrap:anywhere}label{display:block;margin:15px 0;color:#c9c4da}label input,label select{display:block;width:100%;margin-top:6px}footer{padding:42px 0;font-size:13px}#notice{color:#ffc4d2;margin-bottom:14px}#notice:empty{display:none}
+@media(max-width:1000px){#grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}#feature:before{background:linear-gradient(90deg,#191529dc,transparent),linear-gradient(0deg,#191529cc,transparent)}#stats{gap:12px;font-size:12px}}
+@media(max-width:580px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}nav button{font-size:12px;padding:6px}#stats{display:grid;grid-template-columns:1fr 1fr}#feature{padding-top:110px;align-items:end}#feature:before{background:linear-gradient(0deg,#181325 5%,#181325bc 55%,transparent)}svg{height:80%;width:175%;left:-65%}header{height:66px}input[type=search]{width:100%}article .row button{font-size:12px;padding:5px}#feature button{font-size:13px;padding:9px}}
+</style>
+<main>
+<header><strong><span>雲</span> KUMO</strong><a href="./">← Project hub</a></header>
+<section id="feature">
+<svg viewBox="0 0 1200 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#473685"/><stop offset=".58" stop-color="#fb789b"/><stop offset="1" stop-color="#ffce94"/></linearGradient><radialGradient id="glow"><stop stop-color="#ffcb8e"/><stop offset="1" stop-color="#ff928e" stop-opacity="0"/></radialGradient></defs>
+<path fill="url(#sky)" d="M0 0H1200V360H0Z"/><circle cx="865" cy="151" r="230" fill="url(#glow)"/><circle cx="865" cy="151" r="93" fill="#ffe6ac"/>
+<path fill="#ffe0e3" opacity=".56" d="M665 121h220l-140 4zm183 65h280l-172 4zM945 93h165l-115 3z"/>
+<path fill="#ad547f" d="M0 230L600 157 665 190 740 162 838 229 915 205 995 222 1200 95V360H0"/>
+<path fill="#633d77" d="M0 190L540 135 695 238 728 221 838 263 930 237 971 249 1114 170 1200 140V360H0"/>
+<path fill="#352759" d="M0 240L560 180 713 276 862 309 1010 258 1062 260 1200 203V360H0"/>
+<g fill="#19152e"><path d="M0 230L560 248 820 354 934 309 995 299 1060 290 1200 211V360H0"/>
+<path d="M940 132Q1025 153 1110 132L1103 147Q1025 163 947 147ZM956 160H1094V171H956ZM970 150H984L978 314H959ZM1066 150H1080L1090 302H1072ZM930 186H1120V196H930ZM1018 166H1032V190H1018Z"/>
+<path d="M677 74q13 0 18 8 4-10 19-11-13 5-19 17zm53 28q10-1 14 5 4-8 14-8l-14 13zM785 46l12 4 13-7-13 12z"/>
+</g></svg>
+<div id="spot"></div></section>
+<div id="stats"></div>
+<div class="row spread tools"><nav></nav><input id="query" type="search" placeholder="Search anime…" aria-label="Search anime"></div>
+<div id="notice" role="status"></div><section id="grid"></section>
+<footer class="row spread"><span>Saved on this browser · Covers via <a href="https://myanimelist.net/">MyAnimeList</a> · Search via <a href="https://jikan.moe/">Jikan</a></span><div class="row"><button id="backup">Export list</button><button id="restore">Import list</button><input hidden type="file" id="file" accept=".json"></div></footer>
+</main>
+<dialog><form><div class="row spread"><small>Watch log</small><button type="button" id="close" aria-label="Close">✕</button></div><h2></h2><p id="blurb"></p>
+<label>Status<select id="status"><option>Plan to watch</option><option>Watching</option><option>Watched</option><option>On hold</option></select></label>
+<label>Episodes completed<input id="ep" type="number" min="0" required></label>
+<label>Next session (local time)<input id="date" type="datetime-local"></label>
+<div class="row spread"><button type="button" id="clear">Reset entry</button><button class="hot">Save progress</button></div></form></dialog>
+<script>
+const picks=[
+[52299,'Frieren: Beyond Journey’s End',28,'Fantasy','1015/138006','An elf retraces a legendary journey to understand the friends she outlived. A quiet adventure with spectacular magic.'],
+[5114,'Fullmetal Alchemist: Brotherhood',64,'Adventure','1223/96541','Two brothers chase a cure for a forbidden experiment. Every early clue pays off.'],
+[9253,'Steins;Gate',24,'Sci-fi','1935/127974','An eccentric inventor discovers a way to message the past. Give the slow build time.'],
+[11061,'Hunter × Hunter (2011)',148,'Adventure','1337/99013','A hunt for a missing father becomes a masterclass in tactical battles.'],
+[52211,'Solo Leveling',12,'Action','1801/142390','A low-ranked hunter unlocks a private levelling system. Start here for RPG-style progression.'],
+[16498,'Attack on Titan',25,'Action','10/47347','A breach in the walls turns a fight for survival into a sprawling mystery.'],
+[1535,'Death Note',37,'Thriller','1079/138100','A supernatural notebook sparks a duel between two brilliant strategists.'],
+[38000,'Demon Slayer',26,'Action','1286/99889','A swordsman sets out to save his sister in a beautifully drawn supernatural world.'],
+[40748,'Jujutsu Kaisen',24,'Action','1171/109222','A cursed relic pulls an ordinary student into a secret school of sorcery.'],
+[30276,'One Punch Man',12,'Comedy','12/76049','An unbeatable hero faces his biggest problem yet. Boredom.'],
+[37521,'Vinland Saga',24,'Historical','1500/103005','A young warrior searches for revenge in the Viking age.'],
+[32182,'Mob Psycho 100',12,'Supernatural','8/80356','A psychic teenager wants a normal life more than he wants power.'],
+[1,'Cowboy Bebop',26,'Sci-fi','4/19644','Bounty hunters drift through space to a jazz soundtrack.'],
+[20583,'Haikyu!!',25,'Sports','7/76014','Two rivals have to learn to share a volleyball court.'],
+[32281,'Your Name',1,'Film','5/87048','Two teenagers wake up in each other’s lives. A complete story for one evening.']
+].map(([id,title,total,genre,path,desc])=>({id,title,total,genre,desc,img:'https://cdn.myanimelist.net/images/anime/'+path+'.jpg'}))
+const $=s=>document.querySelector(s),key='kumo.v1',dialog=$('dialog'),statusBox=$('#status'),ep=$('#ep'),dateBox=$('#date')
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let log={},tab='Top picks',selected,results=[],timer,sequence=0
+try{log=JSON.parse(localStorage.getItem(key))||{}}catch{}
+function persist(){
+ try{localStorage.setItem(key,JSON.stringify(log))}catch{alert('Storage unavailable. Export your list before leaving.')}
+ render()
+}
+function update(a,n,status,date=''){
+ if(status==='Watched'){date='';n=a.total||n}
+ log[a.id]={...a,n,status,date,updated:Date.now()}
+ persist()
+}
+function advance(a){
+ const n=(a.n||0)+1
+ update(a,n,n===a.total?'Watched':'Watching',a.date&&new Date(a.date)>new Date()?a.date:'')
+}
+function openLog(a,schedule=false){
+ selected=a
+ $('h2').textContent=a.title
+ $('#blurb').textContent=a.desc+' · '+(a.total||'Unknown')+' episodes'
+ ep.max=a.total||100000;ep.value=a.n||0
+ statusBox.value=a.status||'Plan to watch'
+ dateBox.value=a.date||''
+ $('#clear').hidden=!log[a.id]
+ dialog.showModal()
+ if(schedule){dateBox.focus();try{dateBox.showPicker()}catch{}}
+}
+statusBox.onchange=()=>{
+ if(statusBox.value==='Watched'){dateBox.value='';if(selected.total)ep.value=selected.total}
+ else if(statusBox.value==='Plan to watch')ep.value=0
+ else if(+ep.value===selected.total)ep.value=0
+}
+ep.oninput=()=>statusBox.value=+ep.value===selected.total?'Watched':+ep.value?'Watching':'Plan to watch'
+$('form').onsubmit=e=>{
+ e.preventDefault()
+ update(selected,+ep.value,statusBox.value,dateBox.value);dialog.close()
+}
+$('#clear').onclick=()=>{if(confirm('Remove this title’s progress and schedule?')){delete log[selected.id];persist();dialog.close()}}
+$('#close').onclick=()=>dialog.close()
+function btn(parent,label,fn,cls=''){
+ const b=document.createElement('button');b.textContent=label;b.onclick=fn;b.className=cls;parent.append(b);return b
+}
+const when=s=>new Date(s).toLocaleString('en-ZA',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})
+function render(){
+ const all=Object.values(log).sort((a,b)=>b.updated-a.updated),watch=all.filter(a=>a.status==='Watching'),done=all.filter(a=>a.status==='Watched'),dates=all.filter(a=>a.date).sort((a,b)=>a.date.localeCompare(b.date))
+ const pool=Array.from(new Map([...picks,...all,...results].map(a=>[a.id,log[a.id]||a])).values())
+ const q=$('#query').value.trim().toLowerCase()
+ const rows=q?pool.filter(a=>a.title.toLowerCase().includes(q)||results.some(x=>x.id===a.id)):({'Top picks':picks.map(a=>log[a.id]||a),'My list':all,Watching:watch,Schedule:dates,Watched:done})[tab]
+ const feature=dates[0]||watch[0]||picks.find(a=>!log[a.id])||all[0]||picks[0]
+ const spot=$('#spot')
+ spot.innerHTML='<small>'+ (feature.date?'Scheduled · '+when(feature.date):feature.status==='Watching'?'Continue · Episode '+(feature.n+1):'Spotlight · '+esc(feature.genre))+'</small><h1>'+esc(feature.title)+'</h1><p>'+esc(feature.desc)+'</p><div class="row"></div>'
+ const actions=spot.lastElementChild
+ btn(actions,feature.status==='Watched'?'Edit progress':'✓  Log episode '+((feature.n||0)+1),()=>feature.status==='Watched'?openLog(feature):advance(feature),'hot')
+ if(feature.status!=='Watched')btn(actions,feature.date?'Reschedule':'+ Schedule',()=>openLog(feature,true))
+ $('#stats').innerHTML=[[watch.length,'Watching'],[dates.length,'Scheduled'],[done.length,'Watched'],[all.reduce((n,a)=>n+a.n,0),'Episodes seen']].map(([n,t])=>'<span><b>'+n+'</b> '+t+'</span>').join('')
+ $('nav').replaceChildren()
+ for(const t of ['Top picks','My list','Watching','Schedule','Watched'])btn($('nav'),t,()=>{tab=t;$('#query').value='';search()},!q&&tab===t?'active':'')
+ const grid=$('#grid');grid.replaceChildren()
+ if(!rows.length)grid.innerHTML='<p style="grid-column:1/-1">'+(q?'No matches in your library.':tab==='Schedule'?'Choose Schedule on a title and set your next viewing time.':'Pick a title from Top picks or search to start tracking.')+'</p>'
+ for(const a of rows){
+ const card=document.createElement('article')
+ const label=a.date?when(a.date):a.status||'#'+String(picks.findIndex(x=>x.id===a.id)+1).padStart(2,'0')
+ card.innerHTML='<button><div class="poster">'+esc(a.title.slice(0,2))+'<em>'+esc(label==='#00'?a.genre:label)+'</em></div><h3>'+esc(a.title)+'</h3><p>'+esc(a.genre)+' · '+(a.n||0)+' / '+(a.total||'?')+' ep</p><progress value="'+(a.n||0)+'" max="'+(a.total||Math.max(1,a.n||0))+'"></progress></button><div class="row"></div>'
+ const image=new Image();image.alt='';image.loading='lazy';image.referrerPolicy='no-referrer';image.onerror=()=>image.remove();image.src=a.img;card.querySelector('em').before(image)
+ card.firstChild.onclick=()=>openLog(a)
+ if(a.status==='Watched')btn(card.lastChild,'✓ Watched · Edit',()=>openLog(a))
+ else{
+ btn(card.lastChild,a.date?'Edit date':'Schedule',()=>openLog(a,true))
+ btn(card.lastChild,a.status==='Watching'?'+1 ep':'✓ Watched',()=>a.status==='Watching'?advance(a):update(a,a.total||0,'Watched'))
+ }
+ grid.append(card)
+ }
+}
+function search(){
+ const q=$('#query').value.trim(),token=++sequence
+ clearTimeout(timer);results=[];$('#notice').textContent='';render()
+ if(q.length<2)return
+ $('#notice').textContent='Searching the catalogue…'
+ timer=setTimeout(async()=>{
+ try{
+ const r=await fetch('https://api.jikan.moe/v4/anime?sfw=true&limit=15&q='+encodeURIComponent(q),{signal:AbortSignal.timeout(9000)})
+ if(!r.ok)throw Error()
+ const {data}=await r.json()
+ if(token!==sequence)return
+ results=data.map(a=>({id:a.mal_id,title:a.title_english||a.title,total:a.episodes||null,genre:a.genres[0]?.name||a.type||'Anime',img:a.images.jpg.image_url||'',desc:(a.synopsis||a.title).slice(0,155)}))
+ $('#notice').textContent=results.length?'':'No online matches.';render()
+ }catch{if(token===sequence)$('#notice').textContent='Online search unavailable. Showing local matches.'}
+ },600)
+}
+$('#query').oninput=search
+$('#backup').onclick=()=>{
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(log)],{type:'application/json'}));link.download='kumo.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+}
+$('#restore').onclick=()=>$('#file').click()
+$('#file').onchange=async e=>{
+ try{
+ const data=JSON.parse(await e.target.files[0].text())
+ if(!data||Array.isArray(data)||typeof data!=='object')throw Error()
+ for(const [id,a] of Object.entries(data)){
+ if(!Number.isSafeInteger(a.id)||String(a.id)!==id||!Number.isInteger(a.n)||a.n<0||!(a.total===null||Number.isInteger(a.total)&&a.total>=a.n)||![a.title,a.genre,a.desc,a.date,a.img].every(x=>typeof x==='string')||a.img&&!a.img.startsWith('https://cdn.myanimelist.net/')||a.date&&isNaN(Date.parse(a.date))||!['Watching','Watched','On hold','Plan to watch'].includes(a.status))throw Error()
+ }
+ if(confirm('Merge this backup? Matching titles will use the imported progress.')){log={...log,...data};persist()}
+ }catch{alert('Choose a valid Kumo JSON backup.')}
+ e.target.value=''
+}
+render()
+</script>
+</html>
