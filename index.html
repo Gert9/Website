@@ -14,12 +14,16 @@ footer{border-top:1px solid #24364a;padding:18px 0 28px;display:flex;justify-con
 dialog{background:#101c2a;color:white;border:1px solid #42617b;border-radius:14px;width:min(440px,94%);padding:25px}dialog::backdrop{background:#02070cce}dialog h2{margin-top:0}dialog label{display:block;margin:16px 0;color:#b6c9dc}dialog input,dialog select{display:block;width:100%;margin-top:6px;background:#08111c;border:1px solid #30485d;border-radius:8px;padding:11px 12px;color:inherit}dialog p{font-size:13px;line-height:1.5;color:#99aec2;margin-bottom:20px}#remove{color:#ff9b9b}#empty{padding:35px 0;grid-column:1/-1;text-align:center;color:#8ca4ba}[hidden]{display:none!important}
 @media(max-width:900px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:30px}.hero h1{font-size:45px}.command-panel{grid-template-columns:minmax(0,1fr) 94px 94px}.metric{padding:13px}}
 @media(max-width:620px){.shell{width:92%}header{height:72px}.brandmark{width:38px;height:38px}.brand strong{font-size:16px;letter-spacing:2px}.brand-sub{font-size:10px}.clock time{font-size:17px}.clock small{font-size:9px}main{padding-top:18px}.hero{grid-template-columns:1fr;padding:22px;gap:24px}.hero h1{font-size:39px}.hero p{font-size:14px}.orb{width:170px}.orb-caption{font-size:9px}.command-panel{grid-template-columns:1fr 1fr;margin-bottom:28px}.console{grid-column:1/-1}.metric{padding:14px}.metric strong{font-size:25px}#grid{grid-template-columns:1fr}.modules-header{align-items:center}.modules-header h2{font-size:21px}.modules-header .primary{padding:10px}.toolbar{gap:9px}.search{flex:1}.search input{width:100%}nav button{padding:9px}footer{flex-direction:column}.art{height:130px}}
+
+.console-title{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.voice-badge{display:inline-flex;align-items:center;gap:5px;font:10px Consolas,monospace;color:#96c9e9;border:1px solid #30526d;padding:4px 7px;border-radius:99px;white-space:nowrap}.voice-badge i{width:6px;height:6px;border-radius:50%;background:#79dfce;box-shadow:0 0 8px #73d6c9}.mic{border-color:#4f7798;color:#a9e4ff;min-width:46px;padding:9px 12px}.mic svg{width:20px;height:20px}.mic[aria-pressed=true]{background:#374580;border-color:#98b2ff;color:#e3eaff}.mic:disabled{opacity:.55;cursor:not-allowed}.exchange{margin-top:12px;padding:11px 12px;background:#08131e;border:1px solid #263f55;border-radius:8px;min-height:52px}.heard{font-size:11px;color:#849bb1;margin-bottom:5px;overflow-wrap:anywhere}.response{margin:0;color:#c9e9ff;line-height:1.5;overflow-wrap:anywhere;font-size:13px}.voice-settings{margin-top:12px;font-size:12px;color:#8da8bd}.voice-settings summary{cursor:pointer;line-height:1.6}.voice-options{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}.voice-options label{display:flex;align-items:center;gap:7px}.voice-options .check input{accent-color:#7ed7fc}.voice-select{min-width:0;flex:1}.voice-select select{width:100%;min-width:0;padding:7px 6px;background:#08121e;border:1px solid #30465c;border-radius:6px;font-size:12px}.voice-options button{padding:7px 9px;font-size:12px}.voice-note{line-height:1.5;font-size:11px;color:#8ba1b5;margin:9px 0 0}
+body[data-voice-state="listening"] .voice-badge,body[data-voice-state="starting"] .voice-badge{border-color:#8da3ff;color:#c6d2ff}body[data-voice-state="listening"] .voice-badge i,body[data-voice-state="starting"] .voice-badge i{background:#a6b5ff}body[data-voice-state="listening"] .core,body[data-voice-state="starting"] .core{box-shadow:0 0 58px #a5b3ff,inset 0 0 25px #8be4ff66;animation:pulse 1s ease-in-out infinite}body[data-voice-state="speaking"] .ring{animation-duration:3s}body[data-voice-state="speaking"] .voice-badge i{background:#72d9ff;box-shadow:0 0 12px #72d9ff}body[data-voice-state="unavailable"] .voice-badge i{background:#e7a86c;box-shadow:none}
+@media(max-width:680px){.mic-label{display:none}.command-row .mic{padding:10px}.voice-options .voice-select{flex-basis:100%}.console-title{gap:5px}.console-head .shortcut{display:none}.quick button{font-size:11px}}
 </style></head><body>
 <div class="shell">
 <header><div class="brand"><div class="brandmark" aria-hidden="true">G</div><div><strong>G.E.N.E.S.I.S.</strong><div class="brand-sub">Personal command centre</div></div></div><div class="clock"><time id="clock"></time><small>SAST · SOUTH AFRICA</small></div></header>
 <main>
 <section class="hero"><div class="hero-content"><div class="eyebrow"><span class="dot"></span><span id="date"></span></div><h1 id="greeting">Welcome, Gert.</h1><p>Gert's Executive Network for Enhanced Systems and Intelligent Solutions.</p><div class="hero-actions"><a class="button primary" id="launchKumo" href="anime.html">Launch KUMO <span aria-hidden="true">↗</span></a><a class="button" href="#modules">Explore projects</a></div></div><div class="orb-wrap" aria-hidden="true"><div class="orb"><div class="ring"></div><div class="ring second"></div><div class="core">G</div></div><div class="orb-caption">G.E.N.E.S.I.S. CORE</div></div></section>
-<section class="command-panel" aria-label="Command centre"><div class="console"><div class="console-head"><strong>Command bar</strong><span class="shortcut">Ctrl + K</span></div><form id="commandForm" class="command-row"><input id="command" autocomplete="off" aria-label="Enter a command" placeholder="e.g. Open KUMO"><button class="primary" type="submit">Run <span aria-hidden="true">↵</span></button></form><div class="quick"><button data-command="open KUMO">Open KUMO</button><button data-command="add project">Add project</button><button data-command="show apps">Show apps</button></div><p id="response" class="response" role="status">Launch connected projects or manage your workspace.</p></div><div class="metric"><strong id="activeCount">00</strong><span>Connected</span></div><div class="metric"><strong id="totalCount">00</strong><span>Projects</span></div></section>
+<section class="command-panel" aria-label="Command centre"><div class="console"><div class="console-head"><div class="console-title"><strong>Voice &amp; command interface</strong><span id="voiceBadge" class="voice-badge"><i></i><span id="voiceState">Ready</span></span></div><span class="shortcut">Ctrl + K</span></div><form id="commandForm" class="command-row"><input id="command" autocomplete="off" aria-label="Enter a command" placeholder="e.g. Genesis, what time is it?"><button class="mic" id="mic" type="button" aria-label="Start voice command" aria-pressed="false" title="Start voice command"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg><span class="mic-label">Speak</span></button><button class="primary" type="submit">Run <span aria-hidden="true">↵</span></button></form><div class="quick"><button data-command="open KUMO">Open KUMO</button><button data-command="system briefing">System briefing</button><button data-command="show apps">Show apps</button><button data-command="help">Commands</button></div><div class="exchange"><div id="heard" class="heard" aria-live="polite" hidden></div><p id="response" class="response" role="status">Ready for instructions, Gert.</p></div><details class="voice-settings"><summary>Voice settings</summary><div class="voice-options"><label class="check"><input id="spoken" type="checkbox" checked> Spoken responses</label><label class="voice-select">Voice<select id="voiceSelect" aria-label="Response voice"><option value="">Automatic (American male preferred)</option></select></label><button id="testVoice" type="button">Test voice</button></div><p id="voiceInfo" class="voice-note"></p><p class="voice-note">Your microphone is used only after you press Speak. Your browser may send audio to its speech-recognition service. This site does not store recordings or transcripts.</p></details></div><div class="metric"><strong id="activeCount">00</strong><span>Connected</span></div><div class="metric"><strong id="totalCount">00</strong><span>Projects</span></div></section>
 <section id="modules"><div class="modules-header"><div><h2>Your projects</h2><p>Apps and websites connected to your workspace.</p></div><button class="primary" id="add"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>Add project</button></div><div class="toolbar"><nav aria-label="Filter projects"><button aria-pressed="true">All</button><button aria-pressed="false">Apps</button><button aria-pressed="false">Websites</button></nav><label class="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="search" type="search" placeholder="Search projects" aria-label="Search projects"></label></div><section id="grid" aria-live="polite"></section></section>
 </main><footer><span>G.E.N.E.S.I.S.</span><span>Project settings are saved in this browser.</span></footer>
 </div>
@@ -165,19 +169,137 @@ function updateOverview(){
  if(kumo)$('#launchKumo').href=kumo[3];
 }
 $('#search').addEventListener('input',e=>{searchTerm=e.target.value.trim().toLowerCase();render()});
-function feedback(message){$('#response').textContent=message}
-function command(raw){
- const word=raw.trim().toLowerCase();if(!word)return;
- const valid=p=>/^https?:\/\//i.test(p[3]);
- if(['add project','new project','add'].includes(word)){edit(-1);feedback('Project editor opened.');return;}
- const filters={'show apps':'Apps','show websites':'Websites','show all':'All','show projects':'All','projects':'All'};
- if(filters[word]){select(filters[word]);$('#modules').scrollIntoView({behavior:'smooth'});feedback('Showing '+filters[word].toLowerCase()+'.');return;}
- const target=word.replace(/^(open|launch)\s+/,'');
- const p=projects.find(p=>p[0].toLowerCase()===target);
- if(p){if(valid(p)){feedback('Opening '+p[0]+'.');location.assign(p[3]);}else feedback(p[0]+' has no URL yet. Edit its project card to connect it.');return;}
- if(word.startsWith('find ')){select('All');searchTerm=word.slice(5).trim();$('#search').value=searchTerm;render();$('#modules').scrollIntoView({behavior:'smooth'});feedback('Search results for '+searchTerm+'.');return;}
- feedback('Try open KUMO, add project, show apps, or find a project.');
+const synth=window.speechSynthesis;
+const supportsSpeech=!!(synth&&window.SpeechSynthesisUtterance);
+const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+let recognition=null,voiceState='ready',voices=[],speechToken=0,launchTimer=null,pendingTranscript='',recognitionError='',discardRecognition=false;
+const zone={timeZone:'Africa/Johannesburg'};
+const voiceLabel={ready:'Ready',starting:'Starting microphone',listening:'Listening',processing:'Processing',speaking:'Responding',unavailable:'Voice input unavailable'};
+function setVoiceState(state){
+ voiceState=state;document.body.dataset.voiceState=state;
+ $('#voiceState').textContent=voiceLabel[state]||state;
+ const recording=state==='starting'||state==='listening';
+ $('#mic').setAttribute('aria-pressed',String(recording));
+ $('#mic').setAttribute('aria-label',recording?'Cancel voice command':'Start voice command');
+ $('#mic').title=recording?'Cancel voice command':'Start voice command';
+ $('#mic').querySelector('.mic-label').textContent=recording?'Cancel':'Speak';
 }
+function resting(){setVoiceState(Recognition?'ready':'unavailable')}
+function feedback(message){$('#response').textContent=message}
+function heard(raw){const display=$('#heard');display.textContent='Command: '+raw;display.hidden=!raw}
+function getSetting(k,d){try{return localStorage.getItem(k)??d}catch{return d}}
+function putSetting(k,v){try{localStorage.setItem(k,v)}catch{}}
+const preferredVoiceNames=/\b(guy|david|mark|alex|fred|tom|matthew|james|ryan|christopher|eric|andrew|brian|evan|aaron|roger|adam|liam|michael|john|bruce|joey|male)\b/i;
+function chooseVoice(){
+ const selected=$('#voiceSelect').value;
+ if(selected){const exact=voices.find(v=>v.voiceURI===selected);if(exact)return exact}
+ const us=voices.filter(v=>/^en[-_]US$/i.test(v.lang));
+ return us.find(v=>preferredVoiceNames.test(v.name))||us.find(v=>v.default)||us[0]||voices.find(v=>/^en[-_]/i.test(v.lang))||null;
+}
+function populateVoices(){
+ if(!supportsSpeech)return;
+ voices=synth.getVoices()||[];
+ const select=$('#voiceSelect'),saved=getSetting('genesis.voice.uri','');
+ select.replaceChildren();
+ const automatic=document.createElement('option');automatic.value='';automatic.textContent='Automatic (American male preferred)';select.append(automatic);
+ voices.filter(v=>/^en(?:[-_]|$)/i.test(v.lang)).sort((a,b)=>a.name.localeCompare(b.name)).forEach(v=>{
+  const opt=document.createElement('option');opt.value=v.voiceURI;opt.textContent=v.name+' — '+v.lang;select.append(opt);
+ });
+ select.value=voices.some(v=>v.voiceURI===saved&&/^en(?:[-_]|$)/i.test(v.lang))?saved:'';
+ const v=chooseVoice();
+ $('#voiceInfo').textContent=v?'Selected voice: '+v.name+' ('+v.lang+').': 'Using your browser default voice until voices are available.';
+}
+function invalidateSpeech(){
+ speechToken++;if(launchTimer!==null){clearTimeout(launchTimer);launchTimer=null}
+ if(supportsSpeech){try{synth.cancel()}catch{}}
+}
+function cancelRecording(){
+ if(!recognition)return;
+ discardRecognition=true;pendingTranscript='';
+ try{recognition.abort()}catch{recognition=null}
+}
+function speakReply(message,after){
+ invalidateSpeech();
+ if(!supportsSpeech||!$('#spoken').checked){resting();if(after)after();return}
+ const token=speechToken;
+ let utterance;
+ try{
+  utterance=new window.SpeechSynthesisUtterance(message);
+  const chosen=chooseVoice();utterance.lang=chosen?.lang||'en-US';if(chosen)utterance.voice=chosen;
+  utterance.rate=.94;utterance.pitch=.92;utterance.volume=1;
+  let done=false;
+  const finish=()=>{if(done||token!==speechToken)return;done=true;if(launchTimer!==null){clearTimeout(launchTimer);launchTimer=null}resting();if(after)after()};
+  utterance.onstart=()=>{if(token===speechToken)setVoiceState('speaking')};
+  utterance.onend=finish;utterance.onerror=finish;
+  setVoiceState('speaking');synth.speak(utterance);
+  // If the browser cannot deliver speech events, navigation or the command never stays stuck.
+  if(!done)launchTimer=setTimeout(finish,after?Math.min(8000,Math.max(3000,message.length*85)):Math.min(25000,Math.max(6000,message.length*115)));
+ }catch{resting();if(after)after()}
+}
+function respond(message,after){feedback(message);speakReply(message,after)}
+function currentTime(){return new Date().toLocaleTimeString('en-US',{...zone,hour:'numeric',minute:'2-digit'})}
+function currentDate(){return new Date().toLocaleDateString('en-US',{...zone,weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+function command(raw){
+ if(typeof raw!=='string'||!raw.trim())return;
+ if(recognition){cancelRecording()}
+ invalidateSpeech();setVoiceState('processing');heard(raw.trim());
+ const word=raw.toLowerCase().replace(/[.,!?;:]+/g,' ').replace(/\s+/g,' ').trim().replace(/^(?:(?:hey|hello|hi|ok|okay)\s+)?(?:genesis|g e n e s i s)(?:\s+|$)/,'').replace(/^please\s+/,'').replace(/\s+please$/,'').trim();
+ const valid=p=>/^https?:\/\//i.test(p[3]);
+ const briefing=()=>{const active=projects.filter(valid).length;respond('Systems ready, Gert. It is '+currentTime()+' South African time. '+active+' of '+projects.length+' projects are connected. Awaiting your next directive.')};
+ if(!word||/^(good morning|good afternoon|good evening|hello|hi)( genesis)?$/.test(word)||['system briefing','daily briefing','briefing','system status','status','give me a briefing','what is my status'].includes(word)){briefing();return}
+ if(/^(what time is it|time|current time|tell me the time|whats the time|what's the time)$/.test(word)){respond('Current local time: '+currentTime()+', South Africa.');return}
+ if(/^(date|today's date|todays date|what is today'?s date|what date is it|what day is it|current date)$/.test(word)){respond('Today is '+currentDate()+'.');return}
+ if(['help','commands','show commands','what can you do','list commands'].includes(word)){respond('Available directives: open a project by name, add project, show apps, show websites, show projects, find a project, system briefing, time, or date.');return}
+ if(['add project','add a project','add a new project','new project','add','create project','create a project'].includes(word)){edit(-1);respond('Project editor ready. Enter the module details to proceed.');return}
+ const filters={'show apps':'Apps','show my apps':'Apps','show websites':'Websites','show my websites':'Websites','show all':'All','show projects':'All','show my projects':'All','projects':'All','project dashboard':'All'};
+ if(filters[word]){select(filters[word]);$('#modules').scrollIntoView({behavior:'smooth'});respond('Displaying '+(filters[word]==='All'?'all project modules':filters[word].toLowerCase())+'.');return}
+ const target=word.replace(/^(open|launch|go to)\s+/,'');
+ const name=/^(anime tracker|kumo anime tracker|cumo)$/.test(target)?'kumo':target;
+ const p=projects.find(p=>p[0].toLowerCase()===name);
+ if(p){if(valid(p))respond('Directive confirmed. Launching '+p[0]+'.',()=>location.assign(p[3]));else respond(p[0]+' is not connected. Assign a URL in its project settings to activate it.');return}
+ if(word.startsWith('find ')||word.startsWith('search for ')){select('All');searchTerm=word.replace(/^(find|search for)\s+/,'').trim();$('#search').value=searchTerm;render();$('#modules').scrollIntoView({behavior:'smooth'});respond('Project search complete for '+searchTerm+'.');return}
+ respond('Directive not recognised. Try open KUMO, system briefing, or commands.');
+}
+const micErrorMessages={'not-allowed':'Microphone permission denied. Allow microphone access in your browser settings, or type a command.','service-not-allowed':'Speech recognition is blocked by this browser. You can still type a command.','audio-capture':'No working microphone was detected. Check your input device.','no-speech':'No speech detected. Try again.','network':'Speech-recognition service could not connect. Use the typed command bar or try again.'};
+function startRecognition(){
+ if(!Recognition){feedback('Voice recognition is unavailable in this browser. Use the typed command bar.');resting();return}
+ if(recognition){cancelRecording();feedback('Voice command cancelled.');resting();return}
+ invalidateSpeech();
+ pendingTranscript='';recognitionError='';discardRecognition=false;heard('');
+ let instance;
+ try{
+  instance=new Recognition();recognition=instance;
+  instance.lang='en-US';instance.continuous=false;instance.interimResults=true;instance.maxAlternatives=1;
+  instance.onstart=()=>{if(recognition===instance&&!discardRecognition){setVoiceState('listening');feedback('Listening for your directive…')}};
+  instance.onresult=e=>{
+   if(recognition!==instance||discardRecognition)return;
+   let final='',interim='';
+   for(let i=0;i<e.results.length;i++){const text=e.results[i][0].transcript;if(e.results[i].isFinal)final+=text+' ';else interim+=text+' '}
+   pendingTranscript=final.trim();
+   heard((final+interim).trim());
+  };
+  instance.onerror=e=>{if(recognition!==instance||discardRecognition)return;recognitionError=micErrorMessages[e.error]||'Voice recognition interrupted. Try again or type your command.';feedback(recognitionError)};
+  instance.onend=()=>{
+   if(recognition!==instance)return;
+   recognition=null;
+   const raw=pendingTranscript;pendingTranscript='';
+   if(discardRecognition){discardRecognition=false;return}
+   if(recognitionError){feedback(recognitionError);resting();return}
+   if(raw){command(raw)}else{feedback('No command was captured. Tap Speak to try again.');resting()}
+  };
+  setVoiceState('starting');feedback('Starting microphone…');instance.start();
+ }catch{recognition=null;resting();feedback('Unable to start your microphone. Check browser permission and try again.')}
+}
+$('#mic').addEventListener('click',startRecognition);
+$('#mic').disabled=!Recognition;
+if(!Recognition){$('#mic').title='Speech recognition unavailable in this browser';$('#mic').setAttribute('aria-label','Speech recognition unavailable in this browser')}
+$('#spoken').checked=getSetting('genesis.spoken','yes')==='yes'&&supportsSpeech;
+$('#spoken').disabled=!supportsSpeech;$('#voiceSelect').disabled=!supportsSpeech;$('#testVoice').disabled=!supportsSpeech;
+$('#spoken').addEventListener('change',()=>{putSetting('genesis.spoken',$('#spoken').checked?'yes':'no');if(!$('#spoken').checked){invalidateSpeech();resting()}});
+$('#voiceSelect').addEventListener('change',()=>{putSetting('genesis.voice.uri',$('#voiceSelect').value);const v=chooseVoice();$('#voiceInfo').textContent=v?'Selected voice: '+v.name+' ('+v.lang+').':'Using browser default voice.'});
+$('#testVoice').addEventListener('click',()=>{if(recognition)cancelRecording();$('#spoken').checked=true;putSetting('genesis.spoken','yes');respond('Genesis voice interface online. Systems operational, Gert. Awaiting your directive.')});
+if(supportsSpeech){populateVoices();synth.addEventListener?.('voiceschanged',populateVoices)}else $('#voiceInfo').textContent='Spoken responses are unavailable in this browser.';
+resting();
 $('#commandForm').addEventListener('submit',e=>{e.preventDefault();const field=$('#command');command(field.value);field.value='';});
 document.querySelectorAll('[data-command]').forEach(b=>b.addEventListener('click',()=>command(b.dataset.command)));
 window.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#command').focus();}});
