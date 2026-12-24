@@ -43,7 +43,7 @@ body[data-voice-state="speaking"] .energy-cube{animation-duration:6s}
 body[data-voice-state="speaking"] .cube-face{border-color:#e4fbff;box-shadow:0 0 15px #85e7ffbb,inset 0 0 20px #85e7ff77}
 @media(max-width:620px){.cube-scene{--cube-size:40px;perspective:230px}}
 @media(prefers-reduced-motion:reduce){.energy-cube{animation:none!important;transform:rotateX(-24deg) rotateY(35deg) rotateZ(7deg)}}
-</style></head><body>
+.art{background:radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 83%),#0b1420}.art:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(135deg,#ffffff06,transparent 45%,#0000000d)}.kumo-card .art{background:radial-gradient(ellipse at 52% 90%,#532e6b 0%,#201a3b 52%,#101326 100%)}.art canvas{pointer-events:none}.art .tag{z-index:1}</style></head><body>
 <div class="shell">
 <header><div class="brand"><div class="brandmark" aria-hidden="true">G</div><div><strong>G.E.N.E.S.I.S.</strong><div class="brand-sub">Personal command centre</div></div></div><div class="clock"><time id="clock"></time><small>SAST · SOUTH AFRICA</small></div></header>
 <main>
@@ -83,48 +83,61 @@ function tick(){
  $('#greeting').textContent=(hour<12?'Good morning':hour<18?'Good afternoon':'Good evening')+'.';
  }
 tick();setInterval(tick,1000)
-function paint(canvas,index){
- const w=canvas.clientWidth,h=canvas.clientHeight,c=canvas.getContext('2d'),d=Math.min(devicePixelRatio,2)
- canvas.width=w*d;canvas.height=h*d;c.scale(d,d)
- const {cos,sin,exp,PI}=Math,T=2*PI
- function line(n,point,a){
-  c.globalAlpha=a;c.beginPath()
-  for(let j=0;j<=n;j++)c.lineTo(...point(j/n))
-  c.stroke()
+function paint(canvas,index,seconds=0){
+ const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+ const c=canvas.getContext('2d'),d=Math.min(devicePixelRatio||1,2),pw=Math.round(w*d),ph=Math.round(h*d);
+ if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph}
+ c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);
+ const {cos,sin,PI}=Math,T=2*PI,phase=seconds*.48;
+ const isKumo=canvas.dataset.art==='kumo',accent=isKumo?'#d4b2ff':colors[index]||colors[0],s=Math.min(h/145,w/245);
+ c.globalAlpha=.14;c.fillStyle=accent;
+ for(let x=9;x<w;x+=19)for(let y=9;y<h;y+=19)c.fillRect(x,y,1,1);
+ // Tiny drifting particles give an ambient depth cue behind the artwork.
+ for(let i=0;i<18;i++){
+  const x=((i*47.3+seconds*(3+i%3))%Math.max(w,1)),y=12+((i*29.7)%(Math.max(1,h-24)));
+  c.globalAlpha=.10+.13*(.5+.5*sin(phase*2+i));c.fillStyle=accent;c.fillRect(x,y,i%5===0?2:1,i%5===0?2:1)
  }
- c.lineWidth=.85
- if(index===undefined){
-  c.strokeStyle='#55fbd3'
-  const mobile=w<560
-  function wave(t,z){
-   const x=mobile?t*.66+.34:t
-   const y=.64+.19*z-.46*exp(-(((x-.77+.13*z)/.086)**2))-.26*exp(-(((x-.94-.08*z)/.085)**2))+.066*sin(29*x+6*z)
-   return [w*t,h*(mobile?.38+.65*y:y)]
+ c.save();c.translate(w*.52,h*.54);c.scale(s,s);c.lineJoin='round';c.lineCap='round';
+ c.strokeStyle=accent;c.lineWidth=.8;
+ function line(n,point,alpha){
+  c.globalAlpha=alpha;c.beginPath();
+  for(let j=0;j<=n;j++){const [x,y]=point(j/n);if(j===0)c.moveTo(x,y);else c.lineTo(x,y)}
+  c.stroke();
+ }
+ if(isKumo){
+  const float=3*sin(phase*.9),cloudPhase=phase;
+  // Soft, layered cloud contours drift independently; a halo of moving star paths ties the image to the core.
+  for(let i=0;i<7;i++){
+   const dy=i*2.7+float,skew=3*sin(cloudPhase+i*.65),stretch=1-i*.052;
+   c.save();c.translate(skew,dy-10);c.scale(stretch,stretch);c.globalAlpha=.22+(6-i)*.085;
+   c.strokeStyle=i%2?'#9bdcff':'#d4b2ff';c.lineWidth=1.1;c.shadowBlur=i===0?9:0;c.shadowColor='#a896ff';
+   c.beginPath();c.moveTo(-58,17);c.bezierCurveTo(-83,15,-78,-16,-51,-18);
+   c.bezierCurveTo(-50,-39,-22,-51,-4,-36);c.bezierCurveTo(19,-61,48,-42,50,-20);
+   c.bezierCurveTo(79,-22,89,13,62,18);c.bezierCurveTo(29,23,-24,23,-58,17);c.stroke();c.restore();
   }
-  for(let a=0;a<54;a++)line(260,t=>wave(t,a/54),.64-a*.009)
-  for(let a=0;a<145;a++)line(55,z=>wave(a/145,z),.19)
-  c.globalAlpha=1;c.globalCompositeOperation='destination-in'
-  const fade=c.createLinearGradient(0,0,w,0)
-  fade.addColorStop(mobile?0:.31,'transparent');fade.addColorStop(.68,'white');fade.addColorStop(.9,'white');fade.addColorStop(1,'transparent')
-  c.fillStyle=fade;c.fillRect(0,0,w,h);return
+  c.strokeStyle='#d4b2ff';c.shadowBlur=0;
+  for(let k=0;k<4;k++)line(70,t=>{const u=t*T;return [88*cos(u+phase*.32+k*.3),40*sin(u+phase*.32+k*.3)+8*sin(u*2+phase+k)]},.13+k*.025);
+  for(let i=0;i<5;i++){const u=phase*.85+i*T/5;c.globalAlpha=.7+.25*sin(u);c.fillStyle='#dceaff';c.beginPath();c.arc(88*cos(u),40*sin(u)+8*sin(2*u+phase),1.5,0,T);c.fill()}
+ }else{
+  const rotation=[-.38,.11,-.16,0,.35,0][index]||0;
+  c.rotate(rotation+.08*sin(phase));
+  for(let i=0;i<30;i++){
+   const v=i/29,a=v*T;
+   line(70,t=>{
+    const u=t*T;
+    switch(index){
+     case 0:{const p=u+phase;return [(59+19*cos(p))*cos(a+phase*.33),.50*(59+19*cos(p))*sin(a+phase*.33)+19*sin(p)]}
+     case 1:{const angle=Math.floor(t*3)*T/3+a*.22-PI/2+phase*.8;const r=65*(1-v*.86);return [r*cos(angle),r*sin(angle)+10*v]}
+     case 2:return [190*t-95,29*sin(u*1.5+v*3-phase*1.8)+23*v-12]
+     case 3:{const p=u+phase*.65,q=a+phase*.22;return [58*cos(p)*cos(q)-25*sin(p)*sin(q),58*cos(p)*sin(q)+25*sin(p)*cos(q)]}
+     case 4:return [64*cos(u+phase*.8)+12*cos(a+phase),31*sin(2*u+phase)+17*sin(a+u-phase*.65)]
+     case 5:{const p=u+phase*.7;return [70*cos(p)*(1-.55*v),25*sin(p)*(1-.55*v)+39-78*v+8*sin(3*p+a)]}
+     default:return [65*cos(u+phase),35*sin(u+phase+a)]
+    }
+   },.48+.12*sin(v*PI))
+  }
  }
- c.strokeStyle=colors[index]
- for(let x=10;x<w;x+=16)for(let y=10;y<h;y+=16){c.globalAlpha=.15;c.fillStyle=colors[index];c.fillRect(x,y,1,1)}
- c.translate(w/2,h/2);c.rotate([-.48,0,-.26,0,.45,0][index])
- for(let i=0;i<54;i++){
-  const v=i/53,a=v*T
-  line(150,t=>{
-   const u=t*T
-   switch(index){
-    case 0:return [(62+21*cos(u))*cos(a),.48*(62+21*cos(u))*sin(a)+21*sin(u)]
-    case 1:return [65*(1-v)*cos(Math.floor(t*3)*T/3+a*.26-PI/2),65*(1-v)*sin(Math.floor(t*3)*T/3+a*.26-PI/2)+14*v+12]
-    case 2:return [184*t-92,32*sin(u*1.5+v*3)+24*v-12]
-    case 3:return [59*cos(u)*cos(a)-25*sin(u)*sin(a),59*cos(u)*sin(a)+25*sin(u)*cos(a)]
-    case 4:return [68*cos(u)+12*cos(a),34*sin(2*u)+17*sin(a+u)]
-    case 5:return [74*cos(u)*(1-.55*v),26*sin(u)*(1-.55*v)+42-86*v+9*sin(3*u+a)]
-   }
-  },.68)
- }
+ c.restore();c.globalAlpha=1;c.shadowBlur=0;
 }
 let projects=defaults,filter='All',editing=-1,searchTerm=''
 const key='gert.projects.v1',dialog=$('dialog'),form=$('dialog form')
@@ -144,9 +157,23 @@ function edit(i){
  ;[name,type,desc,url].forEach((value,j)=>form.elements[j].value=value)
  dialog.showModal()
 }
+const reducedArtMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)');
 function draw(){
- document.querySelectorAll('article canvas').forEach(el=>paint(el,+el.dataset.color))
+ const sec=reducedArtMotion?.matches?0:(typeof performance!=='undefined'?performance.now()/1000:0);
+ document.querySelectorAll('article canvas').forEach(el=>paint(el,+el.dataset.color,sec));
 }
+let lastArtFrame=0;
+function animateProjectArt(timestamp){
+ if(!reducedArtMotion?.matches&&document.visibilityState!=='hidden'&&timestamp-lastArtFrame>=1000/24){
+  lastArtFrame=timestamp;
+  document.querySelectorAll('article canvas').forEach(el=>{
+   const r=el.getBoundingClientRect();if(r.bottom>0&&r.top<window.innerHeight&&r.right>0&&r.left<window.innerWidth)paint(el,+el.dataset.color,timestamp/1000);
+  });
+ }
+ window.requestAnimationFrame(animateProjectArt);
+}
+if(typeof window.requestAnimationFrame==='function')window.requestAnimationFrame(animateProjectArt);
+reducedArtMotion?.addEventListener?.('change',draw);
 function render(){
  const grid=$('#grid');grid.replaceChildren(); updateOverview()
  projects.forEach(([name,type,desc,url],i)=>{
@@ -156,12 +183,12 @@ function render(){
   card.style.setProperty('--accent',colors[color])
   card.innerHTML='<div class="art"><canvas aria-hidden="true"></canvas><span class="tag"></span></div><div class="row info"><div style="flex:1;min-width:0"><h2></h2><p></p></div><button><svg viewBox="0 0 24 24"><path d="m4 16 12-12 4 4-12 12-5 1zM14 6l4 4"/></svg></button></div>'
   const find=s=>card.querySelector(s)
-  find('canvas').dataset.color=color;find('.tag').textContent=type+(url?'':' · placeholder')
+  find('canvas').dataset.color=color;const isKumo=/^kumo$/i.test(name)||url===new URL('anime.html',location.href).href;if(isKumo){find('canvas').dataset.art='kumo';card.classList.add('kumo-card');card.style.setProperty('--accent','#d4b2ff')}find('.tag').textContent=type+(url?'':' · placeholder')
   find('h2').textContent=name;find('p').textContent=desc
   find('button').ariaLabel='Edit '+name;find('button').onclick=()=>edit(i)
   if(/^https?:\/\//i.test(url)){
    if(url===new URL('anime.html',location.href).href){
-    find('.art').style.background='linear-gradient(135deg,#321946,#a34778)'
+    find('.art').style.background='radial-gradient(ellipse at 52% 90%,#532e6b 0%,#201a3b 52%,#101326 100%)'
     find('.art').style.cursor='pointer'
     find('.art').onclick=()=>location.assign(url)
    }
