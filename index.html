@@ -18,16 +18,30 @@ dialog{background:#101c2a;color:white;border:1px solid #42617b;border-radius:14p
 .console-title{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.voice-badge{display:inline-flex;align-items:center;gap:5px;font:10px Consolas,monospace;color:#96c9e9;border:1px solid #30526d;padding:4px 7px;border-radius:99px;white-space:nowrap}.voice-badge i{width:6px;height:6px;border-radius:50%;background:#79dfce;box-shadow:0 0 8px #73d6c9}.mic{border-color:#4f7798;color:#a9e4ff;min-width:46px;padding:9px 12px}.mic svg{width:20px;height:20px}.mic[aria-pressed=true]{background:#374580;border-color:#98b2ff;color:#e3eaff}.mic:disabled{opacity:.55;cursor:not-allowed}.exchange{margin-top:12px;padding:11px 12px;background:#08131e;border:1px solid #263f55;border-radius:8px;min-height:52px}.heard{font-size:11px;color:#849bb1;margin-bottom:5px;overflow-wrap:anywhere}.response{margin:0;color:#c9e9ff;line-height:1.5;overflow-wrap:anywhere;font-size:13px}.voice-settings{margin-top:12px;font-size:12px;color:#8da8bd}.voice-settings summary{cursor:pointer;line-height:1.6}.voice-options{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}.voice-options label{display:flex;align-items:center;gap:7px}.voice-options .check input{accent-color:#7ed7fc}.voice-select{min-width:0;flex:1}.voice-select select{width:100%;min-width:0;padding:7px 6px;background:#08121e;border:1px solid #30465c;border-radius:6px;font-size:12px}.voice-options button{padding:7px 9px;font-size:12px}.voice-note{line-height:1.5;font-size:11px;color:#8ba1b5;margin:9px 0 0}
 body[data-voice-state="listening"] .voice-badge,body[data-voice-state="starting"] .voice-badge{border-color:#8da3ff;color:#c6d2ff}body[data-voice-state="listening"] .voice-badge i,body[data-voice-state="starting"] .voice-badge i{background:#a6b5ff}body[data-voice-state="listening"] .core,body[data-voice-state="starting"] .core{box-shadow:0 0 58px #a5b3ff,inset 0 0 25px #8be4ff66;animation:pulse 1s ease-in-out infinite}body[data-voice-state="speaking"] .ring{animation-duration:3s}body[data-voice-state="speaking"] .voice-badge i{background:#72d9ff;box-shadow:0 0 12px #72d9ff}body[data-voice-state="unavailable"] .voice-badge i{background:#e7a86c;box-shadow:none}
 @media(max-width:680px){.mic-label{display:none}.command-row .mic{padding:10px}.voice-options .voice-select{flex-basis:100%}.console-title{gap:5px}.console-head .shortcut{display:none}.quick button{font-size:11px}}
+
+.daily{margin:0 0 35px;scroll-margin-top:16px}.daily-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}.daily-metrics>div{display:flex;flex-direction:column;gap:5px;min-width:0;border:1px solid #263b51;background:linear-gradient(150deg,#122437,#101a28);padding:15px 18px;border-radius:12px}.daily-metrics span{color:#9cb3c9;font-size:12px}.daily-metrics strong{font-size:29px;line-height:1.2;font-weight:600;letter-spacing:-.5px;color:#c6edff;font-variant-numeric:tabular-nums}.daily-metrics small{color:#809ab1;font-size:11px;overflow-wrap:anywhere}.daily-metrics strong.metric-next{font-size:17px;line-height:1.4;overflow-wrap:anywhere}.planner-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.planner-card{min-width:0;border:1px solid #27394c;border-radius:14px;background:#101a28;padding:17px;scroll-margin-top:16px}.planner-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}.planner-heading h3{font-size:18px;letter-spacing:-.3px;margin:0 0 4px}.planner-heading p{color:#8da6bc;font-size:12px;margin:0;line-height:1.4}.planner-add{white-space:nowrap;padding:8px 10px;font-size:12px}.planner-tabs{display:flex;align-items:center;gap:4px;border-bottom:1px solid #25374a;margin:0 -2px 10px;padding:0 2px 8px;flex-wrap:wrap}.planner-tabs button{padding:6px 8px;font-size:12px;border:1px solid transparent;background:none;color:#849cb2}.planner-tabs [aria-pressed=true]{color:#c3e9ff;background:#183147;border-color:#31526d}.planner-list{display:flex;flex-direction:column;gap:6px;max-height:365px;overflow:auto;min-height:100px;padding:1px 0 4px}.planner-empty{display:grid;place-content:center;text-align:center;padding:22px 8px;color:#809ab0;font-size:13px;min-height:100px}.task-row,.event-row{display:flex;align-items:center;gap:10px;min-width:0;padding:10px 8px;border:1px solid #203348;border-radius:9px;background:#0c1724}.task-row input{width:18px;height:18px;flex:0 0 auto;accent-color:#76d3fc;cursor:pointer}.task-text{min-width:0;flex:1;display:flex;flex-direction:column;gap:5px}.task-title{font-size:14px;font-weight:600;overflow-wrap:anywhere}.task-row.is-done .task-title{text-decoration:line-through;color:#8da1b5}.task-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;color:#8da5bc;font-size:11px;line-height:1.4;overflow-wrap:anywhere}.priority{font-size:10px;font-weight:600;border-radius:4px;padding:3px 6px;color:#9cc9e6;background:#1a3148}.priority.high{color:#ffb5a2;background:#462b32}.priority.low{color:#a6c7b2;background:#253a36}.overdue{color:#ff9c9c}.task-edit{padding:6px 10px;align-self:center;font-size:11px;background:#142336}.event-time{min-width:65px;flex:0 0 auto;border-right:1px solid #30455b;padding-right:8px;display:flex;flex-direction:column;gap:3px;color:#9adeff;font-weight:600;font-size:13px}.event-time small{color:#8da5bc;font-size:10px;font-weight:400}.notes-card{margin-top:16px}.note-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-height:350px;overflow:auto}.note-list .planner-empty{grid-column:1/-1;min-height:80px}.note-tile{background:#0c1724;border:1px solid #263b51;border-radius:9px;padding:12px;display:flex;flex-direction:column;min-width:0;gap:7px}.note-tile strong{font-size:14px;overflow-wrap:anywhere}.note-tile p{color:#91a7ba;margin:0;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.note-tile button{align-self:flex-start;padding:6px 9px;font-size:11px}.project-progress{padding:0 17px 13px;display:flex;flex-direction:column;gap:5px}.project-progress span{color:#91a7ba;font-size:11px}.progress-track{height:4px;background:#24364a;border-radius:5px;overflow:hidden}.progress-track i{display:block;height:100%;background:#71d7ff}
+#plannerDialog{width:min(520px,94%)}#plannerDialog textarea{display:block;margin-top:6px;resize:vertical;width:100%;padding:11px 12px;font:inherit;border:1px solid #30485d;background:#08111c;color:inherit;border-radius:8px}.plan-field-row{display:flex;gap:12px}.plan-field-row label{flex:1;min-width:0}.dialog-actions{display:flex;gap:8px;margin-left:auto}#planRemove{color:#ff9b9b}.plan-error{color:#ff9b9b!important}
+@media(max-width:900px){.note-list{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:680px){.planner-grid{grid-template-columns:1fr}.daily-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.daily-metrics>div:last-child{grid-column:1/-1}.daily-metrics>div{padding:13px}.note-list{grid-template-columns:1fr}.planner-card{padding:13px}.planner-tabs button{padding:6px 7px}.plan-field-row{flex-direction:column;gap:0}}
 </style></head><body>
 <div class="shell">
 <header><div class="brand"><div class="brandmark" aria-hidden="true">G</div><div><strong>G.E.N.E.S.I.S.</strong><div class="brand-sub">Personal command centre</div></div></div><div class="clock"><time id="clock"></time><small>SAST · SOUTH AFRICA</small></div></header>
 <main>
-<section class="hero"><div class="hero-content"><div class="eyebrow"><span class="dot"></span><span id="date"></span></div><h1 id="greeting">Welcome back.</h1><p>Gert's Executive Network for Enhanced Systems and Intelligent Solutions.</p><div class="hero-actions"><a class="button primary" id="launchKumo" href="anime.html">Launch KUMO <span aria-hidden="true">↗</span></a><a class="button" href="#modules">Explore projects</a></div></div><div class="orb-wrap" aria-hidden="true"><div class="orb"><div class="ring"></div><div class="ring second"></div><div class="core">G</div></div><div class="orb-caption">G.E.N.E.S.I.S. CORE</div></div></section>
-<section class="command-panel" aria-label="Command centre"><div class="console"><div class="console-head"><div class="console-title"><strong>Voice &amp; command interface</strong><span id="voiceBadge" class="voice-badge"><i></i><span id="voiceState">Ready</span></span></div><span class="shortcut">Ctrl + K</span></div><form id="commandForm" class="command-row"><input id="command" autocomplete="off" aria-label="Enter a command" placeholder="e.g. Genesis, what time is it?"><button class="mic" id="mic" type="button" aria-label="Start voice command" aria-pressed="false" title="Start voice command"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg><span class="mic-label">Speak</span></button><button class="primary" type="submit">Run <span aria-hidden="true">↵</span></button></form><div class="quick"><button data-command="open KUMO">Open KUMO</button><button data-command="system briefing">System briefing</button><button data-command="show apps">Show apps</button><button data-command="help">Commands</button></div><div class="exchange"><div id="heard" class="heard" aria-live="polite" hidden></div><p id="response" class="response" role="status">Ready when you are.</p></div><details class="voice-settings"><summary>Voice settings</summary><div class="voice-options"><label class="check"><input id="spoken" type="checkbox" checked> Spoken responses</label><label class="voice-select">Voice<select id="voiceSelect" aria-label="Response voice"><option value="">Automatic (natural American male preferred)</option></select></label><button id="testVoice" type="button">Test voice</button></div><p id="voiceInfo" class="voice-note"></p><p class="voice-note">Your microphone is used only after you press Speak. Your browser may send audio to its speech-recognition service. This site does not store recordings or transcripts.</p></details></div><div class="metric"><strong id="activeCount">00</strong><span>Connected</span></div><div class="metric"><strong id="totalCount">00</strong><span>Projects</span></div></section>
+<section class="hero"><div class="hero-content"><div class="eyebrow"><span class="dot"></span><span id="date"></span></div><h1 id="greeting">Welcome back.</h1><p>Gert's Executive Network for Enhanced Systems and Intelligent Solutions.</p><div class="hero-actions"><a class="button primary" id="launchKumo" href="anime.html">Launch KUMO <span aria-hidden="true">↗</span></a><a class="button" href="#daily">Today’s workspace</a><a class="button" href="#modules">Projects</a></div></div><div class="orb-wrap" aria-hidden="true"><div class="orb"><div class="ring"></div><div class="ring second"></div><div class="core">G</div></div><div class="orb-caption">G.E.N.E.S.I.S. CORE</div></div></section>
+<section class="command-panel" aria-label="Command centre"><div class="console"><div class="console-head"><div class="console-title"><strong>Voice &amp; command interface</strong><span id="voiceBadge" class="voice-badge"><i></i><span id="voiceState">Ready</span></span></div><span class="shortcut">Ctrl + K</span></div><form id="commandForm" class="command-row"><input id="command" autocomplete="off" aria-label="Enter a command" placeholder="e.g. Genesis, what time is it?"><button class="mic" id="mic" type="button" aria-label="Start voice command" aria-pressed="false" title="Start voice command"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg><span class="mic-label">Speak</span></button><button class="primary" type="submit">Run <span aria-hidden="true">↵</span></button></form><div class="quick"><button data-command="open KUMO">Open KUMO</button><button data-command="system briefing">System briefing</button><button data-command="show tasks">Tasks</button><button data-command="show agenda">Agenda</button><button data-command="help">Commands</button></div><div class="exchange"><div id="heard" class="heard" aria-live="polite" hidden></div><p id="response" class="response" role="status">Ready when you are.</p></div><details class="voice-settings"><summary>Voice settings</summary><div class="voice-options"><label class="check"><input id="spoken" type="checkbox" checked> Spoken responses</label><label class="voice-select">Voice<select id="voiceSelect" aria-label="Response voice"><option value="">Automatic (natural American male preferred)</option></select></label><button id="testVoice" type="button">Test voice</button></div><p id="voiceInfo" class="voice-note"></p><p class="voice-note">Your microphone is used only after you press Speak. Your browser may send audio to its speech-recognition service. This site does not store recordings or transcripts.</p></details></div><div class="metric"><strong id="activeCount">00</strong><span>Connected</span></div><div class="metric"><strong id="totalCount">00</strong><span>Projects</span></div></section>
+<section id="daily" class="daily" aria-labelledby="dailyHeading">
+<div class="modules-header"><div><h2 id="dailyHeading">Today’s workspace</h2><p id="plannerDate"></p></div><button class="primary" id="dailyBrief" type="button"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h7"/><path d="m17 13 3 3-3 3"/></svg>Briefing</button></div>
+<div class="daily-metrics"><div><span>Due today</span><strong id="metricToday">0</strong><small id="metricOverdue">No overdue tasks</small></div><div><span>Completed today</span><strong id="metricDone">0</strong><small id="metricOpen">0 open tasks</small></div><div><span>Next appointment</span><strong id="metricNext" class="metric-next">None scheduled</strong><small id="metricNextTime">Your calendar is clear</small></div></div>
+<div class="planner-grid">
+<section class="planner-card" id="tasks" aria-labelledby="tasksTitle"><div class="planner-heading"><div><h3 id="tasksTitle">Tasks</h3><p>Set your priorities and track progress.</p></div><button class="button planner-add" type="button" data-add-item="task"><span aria-hidden="true">＋</span> Task</button></div><div class="planner-tabs" id="taskTabs" aria-label="Task filters"><button type="button" data-task-filter="open" aria-pressed="true">Open</button><button type="button" data-task-filter="today" aria-pressed="false">Today</button><button type="button" data-task-filter="done" aria-pressed="false">Completed</button><button type="button" data-task-filter="all" aria-pressed="false">All</button></div><div id="taskList" class="planner-list"></div></section>
+<section class="planner-card" id="agenda" aria-labelledby="agendaTitle"><div class="planner-heading"><div><h3 id="agendaTitle">Agenda</h3><p>Appointments and planned activities.</p></div><button class="button planner-add" type="button" data-add-item="event"><span aria-hidden="true">＋</span> Event</button></div><div class="planner-tabs" aria-label="Agenda filters"><button type="button" data-event-filter="upcoming" aria-pressed="true">Upcoming</button><button type="button" data-event-filter="all" aria-pressed="false">All</button></div><div id="eventList" class="planner-list"></div></section>
+</div>
+<section class="planner-card notes-card" id="notes" aria-labelledby="notesTitle"><div class="planner-heading"><div><h3 id="notesTitle">Notes &amp; ideas</h3><p>Capture useful context and ideas for later.</p></div><button class="button planner-add" type="button" data-add-item="note"><span aria-hidden="true">＋</span> Note</button></div><div id="noteList" class="note-list"></div></section>
+</section>
 <section id="modules"><div class="modules-header"><div><h2>Your projects</h2><p>Apps and websites connected to your workspace.</p></div><button class="primary" id="add"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>Add project</button></div><div class="toolbar"><nav aria-label="Filter projects"><button aria-pressed="true">All</button><button aria-pressed="false">Apps</button><button aria-pressed="false">Websites</button></nav><label class="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="search" type="search" placeholder="Search projects" aria-label="Search projects"></label></div><section id="grid" aria-live="polite"></section></section>
-</main><footer><span>G.E.N.E.S.I.S.</span><span>Project settings are saved in this browser.</span></footer>
+</main><footer><span>G.E.N.E.S.I.S.</span><span>Projects, tasks, agenda and notes are saved in this browser. No calendar or cloud sync yet.</span></footer>
 </div>
 <dialog><form><h2 id="heading"></h2><label>Project name<input name="title" maxlength="60" required pattern=".*\S.*"></label><label>Type<select name="kind"><option>App</option><option>Website</option></select></label><label>Description<input name="description" maxlength="100"></label><label>Project URL<input type="url" name="url" placeholder="https://example.com" pattern="https?://.+" title="Use an http or https address"></label><p>Leave the URL blank for a placeholder. Changes are saved only in this browser.</p><div class="row"><button type="button" id="remove">Delete</button><button type="button" id="cancel">Cancel</button><button class="primary">Save</button></div></form></dialog>
+<dialog id="plannerDialog"><form id="plannerForm"><h2 id="plannerDialogTitle">New task</h2><label>Title<input name="title" id="planTitle" maxlength="100" required placeholder="What needs your attention?"></label><label id="planDetailsLabel">Details<textarea name="details" id="planDetails" maxlength="2000" rows="4" placeholder="Optional details"></textarea></label><div class="plan-field-row"><label id="planDateWrap">Date<input name="date" id="planDate" type="date"></label><label id="planTimeWrap">Time (SAST)<input name="time" id="planTime" type="time"></label></div><div class="plan-field-row"><label id="planPriorityWrap">Priority<select id="planPriority" name="priority"><option value="high">High</option><option value="normal" selected>Normal</option><option value="low">Low</option></select></label><label id="planProjectWrap">Project<select name="project" id="planProject"><option value="">No project</option></select></label></div><p id="planError" role="alert" class="plan-error" hidden></p><div class="row"><button type="button" id="planRemove">Delete</button><div class="dialog-actions"><button type="button" id="planCancel">Cancel</button><button class="primary" type="submit">Save</button></div></div></form></dialog>
 <script>
 // Public defaults. Set url to a published address to activate a card.
 const defaults = [
@@ -134,10 +148,11 @@ function render(){
    const a=document.createElement('a');a.href=url;a.target=url===new URL('anime.html',location.href).href?'_self':'_blank';a.rel='noopener noreferrer';a.ariaLabel='Open '+name
    a.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>';find('.info').append(a)
   }
+  const progress=buildProjectProgress(name);if(progress)card.append(progress);
   grid.append(card)
  })
  if(!grid.children.length)grid.innerHTML='<p id="empty">No projects here yet. Select Add project to get started.</p>'
- draw()
+ draw();renderPlanner()
 }
 function select(value){
  filter=value; searchTerm=''; $('#search').value=''
@@ -147,6 +162,8 @@ function select(value){
 function save(next){
  try{localStorage.setItem(key,JSON.stringify(next))}catch{alert('Enable browser storage to save changes.');return}
  if(projects[editing]?.[3]===defaults[0][3])localStorage.setItem('gert.kumo.edited','yes')
+ const old=projects[editing];const renamed=old&&next.length===projects.length&&next[editing]&&old[0]!==next[editing][0]&&projects.filter(p=>p[0]===old[0]).length===1;
+ if(renamed)setPlannerItems(plannerItems.map(i=>i.kind==='task'&&i.project===old[0]?{...i,project:next[editing][0]}:i));
  projects=next;dialog.close();select('All')
 }
 form.onsubmit=e=>{
@@ -246,11 +263,12 @@ function command(raw){
  invalidateSpeech();setVoiceState('processing');heard(raw.trim());
  const word=raw.toLowerCase().replace(/[.,!?;:]+/g,' ').replace(/\s+/g,' ').trim().replace(/^(?:(?:hey|hello|hi|ok|okay)\s+)?(?:genesis|g e n e s i s)(?:\s+|$)/,'').replace(/^please\s+/,'').replace(/\s+please$/,'').trim();
  const valid=p=>/^https?:\/\//i.test(p[3]);
- const briefing=()=>{const active=projects.filter(valid).length;const connected=active===1?'One project is connected':active+' projects are connected';respond('All set. It’s '+currentTime()+'. '+connected+', out of '+projects.length+'. What shall we tackle first?')};
+ const briefing=()=>respond(plannerBriefing());
  if(!word||/^(good morning|good afternoon|good evening|hello|hi)( genesis)?$/.test(word)||['system briefing','daily briefing','briefing','system status','status','give me a briefing','what is my status'].includes(word)){briefing();return}
+ if(plannerCommand(word,raw))return;
  if(/^(what time is it|time|current time|tell me the time|whats the time|what's the time)$/.test(word)){respond('It’s '+currentTime()+' here in South Africa.');return}
  if(/^(date|today's date|todays date|what is today'?s date|what date is it|what day is it|current date)$/.test(word)){respond('Today is '+currentDate()+'.');return}
- if(['help','commands','show commands','what can you do','list commands'].includes(word)){respond('I can open any connected project, add a new one, find or filter your apps, and give you a system briefing, the time, or today’s date. Try saying, open KUMO.');return}
+ if(['help','commands','show commands','what can you do','list commands'].includes(word)){respond('I can open projects, find apps, show tasks, agenda and notes, add a task, appointment or note, or suggest your next priority. Try asking what’s on today or for a system briefing.');return}
  if(['add project','add a project','add a new project','new project','add','create project','create a project'].includes(word)){edit(-1);respond('Of course. The project editor is open. Let’s give the new project a name.');return}
  const filters={'show apps':'Apps','show my apps':'Apps','show websites':'Websites','show my websites':'Websites','show all':'All','show projects':'All','show my projects':'All','projects':'All','project dashboard':'All'};
  if(filters[word]){select(filters[word]);$('#modules').scrollIntoView({behavior:'smooth'});respond(filters[word]==='All'?'Here’s your full project list.':filters[word]==='Apps'?'Here are your apps.':'Here are your websites.');return}
@@ -259,7 +277,7 @@ function command(raw){
  const p=projects.find(p=>p[0].toLowerCase()===name);
  if(p){if(valid(p))respond('Coming right up. Opening '+p[0]+'.',()=>location.assign(p[3]));else respond(p[0]+' isn’t connected just yet. Add its web address in project settings and we’ll be good to go.');return}
  if(word.startsWith('find ')||word.startsWith('search for ')){select('All');searchTerm=word.replace(/^(find|search for)\s+/,'').trim();$('#search').value=searchTerm;render();$('#modules').scrollIntoView({behavior:'smooth'});respond(projects.some(([name,type,desc])=>[name,type,desc].join(' ').toLowerCase().includes(searchTerm))?'Here’s what I found for '+searchTerm+'.':'Nothing turned up for '+searchTerm+'. Try another search.');return}
- respond('I didn’t quite catch that. Try asking me to open KUMO, give a briefing, or list the commands.');
+ respond('I didn’t quite catch that. Try asking for today’s briefing, your tasks, or a list of commands.');
 }
 const micErrorMessages={'not-allowed':'Microphone permission denied. Allow microphone access in your browser settings, or type a command.','service-not-allowed':'Speech recognition is blocked by this browser. You can still type a command.','audio-capture':'No working microphone was detected. Check your input device.','no-speech':'No speech detected. Try again.','network':'Speech-recognition service could not connect. Use the typed command bar or try again.'};
 function startRecognition(){
@@ -304,5 +322,168 @@ resting();
 $('#commandForm').addEventListener('submit',e=>{e.preventDefault();const field=$('#command');command(field.value);field.value='';});
 document.querySelectorAll('[data-command]').forEach(b=>b.addEventListener('click',()=>command(b.dataset.command)));
 window.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#command').focus();}});
+
+// Level 1 planner. All entries stay in this browser; no external calendar or AI is connected.
+const plannerKey='genesis.planner.v1';
+const validKinds=['task','event','note'];let plannerItems=[],taskFilter='open',eventFilter='upcoming',plannerKind='task',plannerEditing=null;
+try{
+ const parsed=JSON.parse(localStorage.getItem(plannerKey)||'[]');
+ if(Array.isArray(parsed))plannerItems=parsed.filter(i=>i&&validKinds.includes(i.kind)&&typeof i.id==='string'&&typeof i.title==='string');
+}catch{}
+function sastParts(){
+ const values=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Johannesburg',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+ const p=Object.fromEntries(values.map(x=>[x.type,x.value]));return {date:p.year+'-'+p.month+'-'+p.day,time:p.hour+':'+p.minute};
+}
+function dayLabel(date){
+ if(!date)return 'No due date';
+ if(date===sastParts().date)return 'Today';
+ const parsed=new Date(date+'T12:00:00Z');
+ return Number.isNaN(+parsed)?date:parsed.toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'});
+}
+function listTasks(){return plannerItems.filter(i=>i.kind==='task')}
+function openTasks(){return listTasks().filter(i=>!i.done)}
+function orderedTasks(items){
+ const today=sastParts().date,rank={high:0,normal:1,low:2};
+ function dueRank(i){return !i.date?3:i.date<today?0:i.date===today?1:2}
+ return [...items].sort((a,b)=>dueRank(a)-dueRank(b)||(rank[a.priority]??1)-(rank[b.priority]??1)||(a.date||'9999').localeCompare(b.date||'9999')||a.title.localeCompare(b.title));
+}
+function futureEvents(){
+ const now=sastParts(),point=now.date+'T'+now.time;
+ return plannerItems.filter(i=>i.kind==='event'&&i.date&&i.time&&i.date+'T'+i.time>=point).sort((a,b)=>(a.date+'T'+a.time).localeCompare(b.date+'T'+b.time));
+}
+function makeNode(tag,className,text){const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node}
+function emptyList(target,message){target.append(makeNode('div','planner-empty',message))}
+function actionButton(text,fn){const b=makeNode('button','task-edit',text);b.type='button';b.onclick=fn;return b}
+function setPlannerItems(next){
+ try{localStorage.setItem(plannerKey,JSON.stringify(next));plannerItems=next;return true}
+ catch{alert('Browser storage is unavailable. Your changes have not been saved.');return false}
+}
+function persistPlanner(next){if(!setPlannerItems(next))return false;render();return true}
+function setTaskFilter(value){
+ taskFilter=value;
+ document.querySelectorAll('[data-task-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.taskFilter===value)));
+ renderPlanner();
+}
+function setEventFilter(value){
+ eventFilter=value;
+ document.querySelectorAll('[data-event-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.eventFilter===value)));
+ renderPlanner();
+}
+function toggleTask(id,done){
+ if(!persistPlanner(plannerItems.map(i=>i.id===id?{...i,done,completedDate:done?sastParts().date:''}:i)))renderPlanner();
+}
+function renderPlanner(){
+ const now=sastParts(),tasks=listTasks(),open=openTasks(),due=open.filter(i=>i.date===now.date),overdue=open.filter(i=>i.date&&i.date<now.date),next=futureEvents()[0];
+ $('#plannerDate').textContent=currentDate();
+ $('#metricToday').textContent=due.length;
+ $('#metricOverdue').textContent=overdue.length?overdue.length+' overdue':'No overdue tasks';
+ $('#metricDone').textContent=tasks.filter(i=>i.done&&i.completedDate===now.date).length;
+ $('#metricOpen').textContent=open.length+' open '+(open.length===1?'task':'tasks');
+ $('#metricNext').textContent=next?next.title:'None scheduled';
+ $('#metricNextTime').textContent=next?dayLabel(next.date)+' · '+next.time+' SAST':'Your calendar is clear';
+ const taskList=$('#taskList');taskList.replaceChildren();
+ const filtered=taskFilter==='done'?tasks.filter(i=>i.done):taskFilter==='today'?open.filter(i=>i.date&&i.date<=now.date):taskFilter==='all'?tasks:open;
+ for(const t of orderedTasks(filtered)){
+  const row=makeNode('div','task-row'+(t.done?' is-done':''));
+  const check=makeNode('input');check.type='checkbox';check.checked=!!t.done;check.setAttribute('aria-label',(t.done?'Reopen ':'Complete ')+t.title);check.onchange=()=>toggleTask(t.id,check.checked);
+  const content=makeNode('div','task-text'),title=makeNode('div','task-title',t.title);const meta=makeNode('div','task-meta');
+  const priority=['high','normal','low'].includes(t.priority)?t.priority:'normal';
+  meta.append(makeNode('span','priority '+priority,priority[0].toUpperCase()+priority.slice(1)),makeNode('span',!t.done&&t.date&&t.date<now.date?'overdue':'',!t.done&&t.date&&t.date<now.date?'Overdue · '+dayLabel(t.date):dayLabel(t.date)));
+  if(t.project)meta.append(makeNode('span','',t.project));
+  if(t.done)meta.append(makeNode('span','','Completed'));
+  content.append(title,meta);row.append(check,content,actionButton('Edit',()=>openPlannerEditor('task',t.id)));taskList.append(row);
+ }
+ if(!filtered.length)emptyList(taskList,taskFilter==='done'?'No completed tasks yet.':taskFilter==='today'?'Nothing due today or overdue.':'No tasks here. Add one to get started.');
+ const eventList=$('#eventList');eventList.replaceChildren();
+ const events=eventFilter==='upcoming'?futureEvents():plannerItems.filter(i=>i.kind==='event').sort((a,b)=>(a.date+'T'+a.time).localeCompare(b.date+'T'+b.time));
+ for(const e of events){
+  const row=makeNode('div','event-row'),time=makeNode('div','event-time'),content=makeNode('div','task-text');
+  time.append(makeNode('span','',e.time||'—'),makeNode('small','',dayLabel(e.date)));
+  content.append(makeNode('div','task-title',e.title));if(e.details)content.append(makeNode('div','task-meta',e.details));
+  row.append(time,content,actionButton('Edit',()=>openPlannerEditor('event',e.id)));eventList.append(row);
+ }
+ if(!events.length)emptyList(eventList,'No appointments scheduled.');
+ const noteList=$('#noteList');noteList.replaceChildren();
+ const notes=plannerItems.filter(i=>i.kind==='note').sort((a,b)=>String(b.updated).localeCompare(String(a.updated)));
+ for(const n of notes){
+  const tile=makeNode('div','note-tile');tile.append(makeNode('strong','',n.title));
+  if(n.details)tile.append(makeNode('p','',n.details));
+  tile.append(actionButton('Open note',()=>openPlannerEditor('note',n.id)));noteList.append(tile);
+ }
+ if(!notes.length)emptyList(noteList,'No notes saved. Capture an idea or project detail here.');
+}
+function buildProjectProgress(name){
+ const linked=listTasks().filter(i=>i.project===name);if(!linked.length)return null;
+ const completed=linked.filter(i=>i.done).length,percent=Math.round(completed/linked.length*100);
+ const block=makeNode('div','project-progress');
+ block.append(makeNode('span','',completed+' of '+linked.length+' tasks complete · '+percent+'%'));
+ const track=makeNode('div','progress-track'),fill=makeNode('i','');fill.style.width=percent+'%';track.setAttribute('role','progressbar');track.setAttribute('aria-label',name+' task progress');track.setAttribute('aria-valuemin','0');track.setAttribute('aria-valuemax','100');track.setAttribute('aria-valuenow',String(percent));track.append(fill);block.append(track);return block;
+}
+function openPlannerEditor(kind,id=null,prefill=''){
+ if($('#plannerDialog').open)$('#plannerDialog').close();
+ const item=id?plannerItems.find(i=>i.id===id):null;
+ plannerKind=kind;plannerEditing=id;
+ $('#plannerDialogTitle').textContent=(item?'Edit ':'New ')+(kind==='event'?'appointment':kind);
+ $('#planTitle').value=item?.title||((kind==='note')?'':prefill);
+ $('#planTitle').placeholder=kind==='note'?'Note title':kind==='event'?'Appointment name':'What needs your attention?';
+ $('#planDetails').value=item?.details||(kind==='note'?prefill:'');
+ $('#planDate').value=item?.date??(kind==='task'||kind==='event'?sastParts().date:'');
+ $('#planTime').value=item?.time||'';
+ $('#planPriority').value=item?.priority||'normal';
+ const select=$('#planProject');select.replaceChildren();const no=makeNode('option','','No project');no.value='';select.append(no);
+ const names=[...new Set(projects.map(p=>p[0]))];if(item?.project&&!names.includes(item.project))names.push(item.project);
+ for(const name of names){const opt=makeNode('option','',name);opt.value=name;select.append(opt)}
+ select.value=item?.project||'';
+ for(const [id,show] of [['planDateWrap',kind!=='note'],['planTimeWrap',kind==='event'],['planPriorityWrap',kind==='task'],['planProjectWrap',kind==='task']])$('#'+id).hidden=!show;
+ $('#planDate').required=kind==='event';$('#planTime').required=kind==='event';
+ $('#planTime').disabled=kind!=='event';$('#planDate').disabled=kind==='note';$('#planPriority').disabled=kind!=='task';$('#planProject').disabled=kind!=='task';
+ $('#planRemove').hidden=!item;$('#planError').hidden=true;$('#plannerDialog').showModal();
+}
+function plannerError(message){$('#planError').textContent=message;$('#planError').hidden=false}
+function plannerId(){return typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)}
+$('#plannerForm').onsubmit=e=>{
+ e.preventDefault();const title=$('#planTitle').value.trim(),details=$('#planDetails').value.trim();
+ if(!title){plannerError('Enter a title.');return}
+ const date=plannerKind==='note'?'':$('#planDate').value,time=plannerKind==='event'?$('#planTime').value:'';
+ if(plannerKind==='event'&&(!date||!time)){plannerError('Choose a date and time.');return}
+ const old=plannerEditing?plannerItems.find(i=>i.id===plannerEditing):null;
+ const item={id:old?.id||plannerId(),kind:plannerKind,title,details,date,time,priority:plannerKind==='task'?$('#planPriority').value:'',project:plannerKind==='task'?$('#planProject').value:'',done:old?.done||false,completedDate:old?.completedDate||'',updated:new Date().toISOString()};
+ const next=old?plannerItems.map(i=>i.id===old.id?item:i):[...plannerItems,item];
+ if(!persistPlanner(next)){plannerError('Unable to save. Check browser storage.');return}
+ if(!old&&plannerKind==='task')setTaskFilter('open');if(!old&&plannerKind==='event')setEventFilter('all');
+ $('#plannerDialog').close();
+};
+$('#planCancel').onclick=()=>$('#plannerDialog').close();
+$('#planRemove').onclick=()=>{if(plannerEditing&&confirm('Delete this entry?')&&persistPlanner(plannerItems.filter(i=>i.id!==plannerEditing)))$('#plannerDialog').close()};
+document.querySelectorAll('[data-add-item]').forEach(b=>b.onclick=()=>openPlannerEditor(b.dataset.addItem));
+document.querySelectorAll('[data-task-filter]').forEach(b=>b.onclick=()=>setTaskFilter(b.dataset.taskFilter));
+document.querySelectorAll('[data-event-filter]').forEach(b=>b.onclick=()=>setEventFilter(b.dataset.eventFilter));
+$('#dailyBrief').onclick=()=>command('system briefing');
+function plannerBriefing(){
+ const now=sastParts(),open=openTasks(),due=open.filter(i=>i.date===now.date),overdue=open.filter(i=>i.date&&i.date<now.date),todayEvents=futureEvents().filter(i=>i.date===now.date),next=orderedTasks(open)[0],active=projects.filter(p=>/^https?:\/\//i.test(p[3])).length;
+ let s='It’s '+currentTime()+'. '+due.length+' '+(due.length===1?'task is':'tasks are')+' due today';
+ if(overdue.length)s+=', with '+overdue.length+' overdue';
+ s+='. '+(todayEvents.length?todayEvents.length+(todayEvents.length===1?' appointment remains':' appointments remain')+' today. Next: '+todayEvents[0].title+' at '+todayEvents[0].time+'.':'No more appointments today.');
+ s+=' '+active+' of '+projects.length+' projects are connected.';
+ if(next)s+=' I’d start with '+next.title+'.';else s+=' Your task list is clear.';
+ return s;
+}
+function plannerCommand(word,raw){
+ if(['show tasks','show my tasks','my tasks','tasks','task list','show priorities','priorities'].includes(word)){setTaskFilter('open');$('#tasks').scrollIntoView({behavior:'smooth'});respond('Here are your open tasks.');return true}
+ if(['show agenda','show my agenda','agenda','show calendar','calendar','show appointments','appointments'].includes(word)){setEventFilter('upcoming');$('#agenda').scrollIntoView({behavior:'smooth'});respond('Here are your upcoming appointments.');return true}
+ if(['show notes','show my notes','notes','my notes','show ideas'].includes(word)){$('#notes').scrollIntoView({behavior:'smooth'});respond('Here are your saved notes and ideas.');return true}
+ if(["what's on today","whats on today",'what is on today','what do i have today','today','show today','today’s briefing','todays briefing'].includes(word)){$('#daily').scrollIntoView({behavior:'smooth'});respond(plannerBriefing());return true}
+ if(['what should i do next','next task','what is my next task','what should i focus on','what is my priority'].includes(word)){const next=orderedTasks(openTasks())[0];respond(next?'I’d start with '+next.title+'. It’s '+(next.priority||'normal')+' priority.':'Your task list is clear. Add a task when you’re ready.');return true}
+ const create=word.match(/^(?:add|new|create)(?: a| an)?(?: new)? (task|appointment|event|note)(?: (.*))?$/);
+ if(create){
+  const kind=create[1]==='appointment'?'event':create[1];
+  const original=raw.trim().replace(/^(?:(?:hey|hello|hi|ok|okay)\s+)?genesis[,\s]+/i,'').replace(/^please\s+/i,'').replace(/^(?:add|new|create)(?: a| an)?(?: new)? (?:task|appointment|event|note)\s*/i,'');
+  openPlannerEditor(kind,null,create[2]?original:'');respond('The '+(kind==='event'?'appointment':kind)+' editor is ready.');return true;
+ }
+ if(/^remember(?: that)?\s+/.test(word)){const note=raw.trim().replace(/^(?:(?:hey|hello|hi|ok|okay)\s+)?genesis[,\s]+/i,'').replace(/^remember(?: that)?\s+/i,'');openPlannerEditor('note',null,note);respond('I’ve opened a note with that text. Give it a title and save it.');return true}
+ return false;
+}
+setInterval(()=>renderPlanner(),60000);
+
 render()
 </script></body></html>
