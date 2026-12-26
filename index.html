@@ -323,7 +323,10 @@ body[data-density=compact] #grid{gap:10px}
 #workspaceGrid>.planner-card,#daily,#modules{scroll-margin-top:90px}
 
 .shell{width:min(1720px,96%)}
-header.app-header{position:sticky;top:0;z-index:40;height:75px;background:color-mix(in srgb,var(--theme-bg,#080e17) 94%,transparent);backdrop-filter:blur(15px);border-bottom:1px solid var(--theme-border,#233246)}
+header.app-header{position:sticky;top:0;z-index:40;height:75px;background:var(--theme-bg,#080e17);isolation:isolate;border-bottom:1px solid var(--theme-border,#233246)}
+/* Full-bleed header surfaces keep the content aligned to the shell without cutting off the header at wider viewport edges. */
+header.app-header::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--theme-bg,#080e17);box-shadow:0 0 0 100vmax var(--theme-bg,#080e17);clip-path:inset(0 -100vmax);pointer-events:none}
+header.app-header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--theme-border,#233246);box-shadow:0 0 0 100vmax var(--theme-border,#233246);clip-path:inset(0 -100vmax);pointer-events:none}
 .app-header .header-left,.app-header .header-right{display:flex;align-items:center;gap:13px;min-width:0}
 .app-header .header-right{justify-content:flex-end}
 .app-header .brand{min-width:0}
