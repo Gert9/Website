@@ -412,12 +412,14 @@ body[data-drawer-open=true] #navScrim{display:block;position:fixed;inset:67px 0 
 #actions33 button{display:block;text-align:left;padding:5px 0;background:transparent;border:0;color:#abe2ff;font-size:13px;white-space:normal;overflow-wrap:anywhere;max-width:100%}#actions33 button:hover{text-decoration:underline}
 @media(max-width:650px){#pulse33 summary{display:grid;grid-template-columns:1fr auto;gap:4px}#summary33{grid-row:2;grid-column:1/-1}#pulse33 summary:after{grid-column:2;grid-row:1}}
 @keyframes signal33{50%{opacity:.52}}@media(prefers-reduced-motion:no-preference){body:not([data-motion=off]):not([data-motion=reduced]) #phase33:before{animation:signal33 3s ease-in-out infinite}}
-#ai33{margin:10px 0 14px;padding:12px 14px;background:#091725;border:1px solid #30485e;border-radius:12px;min-width:0}#ai33 summary{cursor:pointer;color:var(--theme-light,#a6e6ff);font-size:14px;font-weight:600}#ai33 p,#ai33 small{font-size:12px;color:#a5bed2;line-height:1.55}#ai33 textarea{display:block;width:100%;resize:vertical;background:#07101b;border:1px solid #39566c;border-radius:8px;padding:12px;color:white;font:inherit}#aiThread{max-height:320px;overflow:auto}#aiThread p{white-space:pre-wrap;overflow-wrap:anywhere;color:#e1ecf7;font-size:14px}#aiThread strong{color:#83dafc}#ai33 form{display:block;margin:0;padding:0}#aiResult:empty{display:none}</style></head><body>
+#ai33{margin:10px 0 14px;padding:12px 14px;background:#091725;border:1px solid #30485e;border-radius:12px;min-width:0}#ai33 summary{cursor:pointer;color:var(--theme-light,#a6e6ff);font-size:14px;font-weight:600}#ai33 p,#ai33 small{font-size:12px;color:#a5bed2;line-height:1.55}#ai33 textarea{display:block;width:100%;resize:vertical;background:#07101b;border:1px solid #39566c;border-radius:8px;padding:12px;color:white;font:inherit}#aiThread{max-height:320px;overflow:auto}#aiThread p{white-space:pre-wrap;overflow-wrap:anywhere;color:#e1ecf7;font-size:14px}#aiThread strong{color:#83dafc}#ai33 form{display:block;margin:0;padding:0}#aiResult:empty{display:none}#commandForm{display:flex;align-items:center;flex-wrap:wrap}#commandForm #command{flex:1 1 240px;min-width:0;resize:vertical;background:#080f19;border:1px solid #32485d;padding:11px;border-radius:8px;color:#ebfaff;font:inherit;font-size:14px;margin:0}#commandForm button{flex:0 0 auto;white-space:nowrap}#review34{background:#101f30;border:1px solid var(--theme-accent,#67b8ef);border-radius:10px;margin:10px 0;padding:14px;font-size:14px;overflow-wrap:anywhere}#review34[hidden]{display:none}#list34{padding-left:22px;line-height:1.65}.bar34{display:flex;gap:12px;justify-content:space-between;align-items:start;margin:8px 0 14px;font-size:12px;color:#afc7dd}.bar34 details{min-width:0;overflow-wrap:anywhere}.bar34 summary{cursor:pointer;padding:6px 0}.bar34 button{font-size:12px;padding:6px 9px;white-space:nowrap}#undo34:disabled{opacity:.45}#history34{max-height:180px;overflow:auto}#ai33[open]~#commandForm{margin-top:8px}@media(max-width:560px){#commandForm #command{flex-basis:100%}#commandForm button{padding:8px 10px}}</style></head><body>
 <div class="shell">
 <header class="app-header"><div class="header-left"><button id="sidebarToggle" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="Collapse navigation menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="brand"><div class="brandmark" aria-hidden="true">G</div><div><strong>G.E.N.E.S.I.S.</strong><div class="brand-sub">Personal command centre</div></div></div></div><div class="header-right"><button id="headerAlerts" type="button" aria-label="Sentinel notifications" data-base-label="Sentinel notifications" title="Sentinel notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></svg><span class="menu-badge" data-nav-count="alerts" hidden>0</span></button><div class="clock"><time id="clock"></time><small>SAST · SOUTH AFRICA</small></div></div></header>
 <div class="app-layout"><aside id="sidebar" role="navigation" aria-label="G.E.N.E.S.I.S. navigation"><div class="sidebar-top">Workspace</div><button type="button" class="menu-btn" data-view-target="home" data-base-label="Home" title="Home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span class="menu-label">Home</span></button><button type="button" class="menu-btn" data-view-target="modules" data-base-label="Your projects" title="Your projects" aria-label="Your projects"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="menu-label">Your projects</span></button><div class="menu-group" data-menu-group="operations" data-open="true"><button class="menu-group-toggle" type="button" data-group-toggle="operations" data-base-label="Operations" aria-expanded="true" aria-label="Operations" title="Operations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h5l2-6 4 12 2-6h5"/></svg><span class="menu-label">Operations</span><span class="menu-badge" data-nav-count="operations" hidden>0</span><svg viewBox="0 0 24 24" aria-hidden="true" class="group-chevron"><path d="m6 9 6 6 6-6"/></svg></button><div class="menu-group-items"><button type="button" class="menu-btn" data-view-target="missionBoard" data-base-label="Mission Control" title="Mission Control" aria-label="Mission Control"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16M5 9h2m4 4h2m4-4h2"/></svg><span class="menu-label">Mission Control</span></button><button type="button" class="menu-btn" data-view-target="tasks" data-base-label="Tasks" title="Tasks" aria-label="Tasks"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m7 9 1 1 2-2m2 1h5m-10 6 1 1 2-2m2 1h5"/></svg><span class="menu-label">Tasks</span><span class="menu-badge" data-nav-count="tasks" hidden>0</span></button><button type="button" class="menu-btn" data-view-target="calendar" data-base-label="Chronos" title="Chronos" aria-label="Chronos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h2m4 0h2m-8 4h2"/></svg><span class="menu-label">Chronos</span><span class="menu-badge" data-nav-count="meetings" hidden>0</span></button><button type="button" class="menu-btn" data-view-target="agenda" data-base-label="Agenda" title="Agenda" aria-label="Agenda"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/></svg><span class="menu-label">Agenda</span><span class="menu-badge" data-nav-count="meetings" hidden>0</span></button></div></div><div class="menu-group" data-menu-group="intelligence" data-open="true"><button class="menu-group-toggle" type="button" data-group-toggle="intelligence" data-base-label="Intelligence" aria-expanded="true" aria-label="Intelligence" title="Intelligence"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12z"/><path d="m8 12 4-4 4 4-4 4z"/></svg><span class="menu-label">Intelligence</span><svg viewBox="0 0 24 24" aria-hidden="true" class="group-chevron"><path d="m6 9 6 6 6-6"/></svg></button><div class="menu-group-items"><button type="button" class="menu-btn" data-view-target="protocols" data-base-label="Protocols" title="Protocols" aria-label="Protocols"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h8l6 6v12H5zM13 3v6h6M9 13h6m-6 4h6"/></svg><span class="menu-label">Protocols</span></button><button type="button" class="menu-btn" data-view-target="notes" data-base-label="Memory Bank" title="Memory Bank" aria-label="Memory Bank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6l2 3h8v12H4z"/><path d="M8 12h8m-8 4h6"/></svg><span class="menu-label">Memory Bank</span></button><button type="button" class="menu-btn" data-view-target="dataVault" data-base-label="Data Vault" title="Data Vault" aria-label="Data Vault"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="7" y="8" width="10" height="8" rx="1"/><path d="M12 10v4m-2-2h4"/></svg><span class="menu-label">Data Vault</span></button></div></div><div class="menu-group" data-menu-group="systems" data-open="true"><button class="menu-group-toggle" type="button" data-group-toggle="systems" data-base-label="Systems" aria-expanded="true" aria-label="Systems" title="Systems"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 22h8m-4-4v4M6 11h4l2-4 2 7 2-3h2"/></svg><span class="menu-label">Systems</span><span class="menu-badge" data-nav-count="alerts" hidden>0</span><svg viewBox="0 0 24 24" aria-hidden="true" class="group-chevron"><path d="m6 9 6 6 6-6"/></svg></button><div class="menu-group-items"><button type="button" class="menu-btn" data-view-target="sentinel" data-base-label="Sentinel" title="Sentinel" aria-label="Sentinel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v6c0 4 4 7 8 9 4-2 8-5 8-9V7z"/><path d="m8 12 3 3 5-6"/></svg><span class="menu-label">Sentinel</span><span class="menu-badge" data-nav-count="alerts" hidden>0</span></button><button type="button" class="menu-btn" data-view-target="telemetry" data-base-label="Telemetry" title="Telemetry" aria-label="Telemetry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l4-5 4 3 4-7"/></svg><span class="menu-label">Telemetry</span></button><button type="button" class="menu-btn" data-view-target="systemMonitor" data-base-label="Diagnostics" title="Diagnostics" aria-label="Diagnostics"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 22h8m-4-4v4M6 11h4l2-4 2 7 2-3h2"/></svg><span class="menu-label">Diagnostics</span></button></div></div><button type="button" class="menu-btn" data-view-target="interfaceSettings" data-base-label="Settings" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg><span class="menu-label">Settings</span></button></aside><button type="button" id="navScrim" aria-label="Close navigation"></button><main>
 <section class="hero"><div class="hero-content"><div class="eyebrow"><span class="dot"></span><span id="date"></span></div><h1 id="greeting">Welcome back.</h1><p>Gert's Executive Network for Enhanced Systems and Intelligent Solutions.</p><div class="hero-actions"><a class="button primary" id="launchKumo" href="anime.html">Launch KUMO <span aria-hidden="true">↗</span></a><a class="button" href="#daily">Today’s workspace</a><a class="button" href="#modules">Projects</a></div></div><div class="orb-wrap" aria-hidden="true"><div class="orb"><div class="ring"></div><div class="ring second"></div><div class="core"><div class="cube-scene"><div class="energy-cube"><span class="cube-face front"></span><span class="cube-face back"></span><span class="cube-face right"></span><span class="cube-face left"></span><span class="cube-face top"></span><span class="cube-face bottom"></span></div></div></div></div><div class="orb-caption">G.E.N.E.S.I.S. CORE<small id="coreMode">Standby · click to activate</small></div></div><details id="pulse33"><summary><strong id="phase33"></strong><span id="summary33"></span></summary><div id="actions33"></div></details></section>
-<section class="command-panel" aria-label="Command centre"><div class="console"><div class="console-head"><div class="console-title"><strong>Voice &amp; command interface</strong><span id="voiceBadge" class="voice-badge"><i></i><span id="voiceState">Ready</span></span></div><button id="paletteOpen" type="button" title="Universal search (Ctrl + K)">Search <span class="shortcut">Ctrl + K</span></button></div><details id="ai33"><summary>Chat with G.E.N.E.S.I.S.</summary><p id="aiMeter">19 requests per day · resets at 02:00 SAST</p><div id="aiThread" role="log" aria-label="Conversation"></div><form id="aiForm"><textarea id="aiText" maxlength="1500" rows="2" aria-label="Message G.E.N.E.S.I.S." placeholder="What would you like to work through?" required></textarea><div class="vault-actions"><button class="primary" id="aiSend" type="submit">Send</button><button type="button" id="aiContext">Preview priorities</button><button type="button" id="aiClear">Clear chat</button></div></form><p id="aiResult" role="status"></p><small>Send shares the text above and up to three recent exchanges with Cloudflare Workers AI. Remove sensitive details first. Chat stays in this tab until cleared or reloaded. Failed model calls count toward the daily limit.</small></details><form id="commandForm" class="command-row"><input id="command" autocomplete="off" aria-label="Enter a command" placeholder="e.g. Genesis, what time is it?"><button class="mic" id="mic" type="button" aria-label="Start voice command" aria-pressed="false" title="Start voice command"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg><span class="mic-label">Speak</span></button><button class="primary" type="submit">Run <span aria-hidden="true">↵</span></button></form><div class="quick"><button data-command="open KUMO">Open KUMO</button><button data-command="system briefing">System briefing</button><button data-command="show tasks">Tasks</button><button data-command="show agenda">Agenda</button><button data-command="help">Commands</button></div><div class="exchange"><div id="heard" class="heard" aria-live="polite" hidden></div><p id="response" class="response" role="status">Ready when you are.</p></div><details class="voice-settings"><summary>Voice settings</summary><div class="voice-options"><label class="check"><input id="spoken" type="checkbox" checked> Spoken responses</label><label class="voice-select">Voice<select id="voiceSelect" aria-label="Response voice"><option value="">Automatic (natural American male preferred)</option></select></label><button id="testVoice" type="button">Test voice</button></div><p id="voiceInfo" class="voice-note"></p><p class="voice-note">Your microphone is used only after you press Speak. Your browser may send audio to its speech-recognition service. This site does not store recordings or transcripts.</p></details></div><div class="metric"><strong id="activeCount">00</strong><span>Connected</span></div><div class="metric"><strong id="totalCount">00</strong><span>Projects</span></div></section>
+<section class="command-panel" aria-label="Command centre"><div class="console"><div class="console-head"><div class="console-title"><strong>Voice &amp; command interface</strong><span id="voiceBadge" class="voice-badge"><i></i><span id="voiceState">Ready</span></span></div><button id="paletteOpen" type="button" title="Universal search (Ctrl + K)">Search <span class="shortcut">Ctrl + K</span></button></div><details id="ai33"><summary>Conversation · Cloudflare AI</summary><p id="aiMeter">19 requests per day · resets at 02:00 SAST</p><div id="aiThread" role="log" aria-label="Conversation"></div><form id="aiForm"><div class="vault-actions"><button type="button" id="aiContext">Preview priorities</button><button type="button" id="aiClear">Clear chat</button></div></form><p id="aiResult" role="status"></p><small>Run handles commands on this device. Ask AI shares your message and up to three recent exchanges with Cloudflare Workers AI. Remove sensitive details first. Chat stays in this tab until cleared or reloaded. Failed model calls count toward the daily limit.</small></details><form id="commandForm" class="command-row"><textarea id="command" rows="2" maxlength="1500" autocomplete="off" aria-label="Enter a command or question" placeholder="Remind me to finish the import tomorrow"></textarea><button class="mic" id="mic" type="button" aria-label="Start voice command" aria-pressed="false" title="Start voice command"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg><span class="mic-label">Speak</span></button><button class="primary" type="submit">Run <span aria-hidden="true">↵</span></button><button type="button" id="aiSend" title="Send to Cloudflare Workers AI">Ask AI</button></form>
+<section id="review34" hidden><strong>Review changes · SAST</strong><ol id="list34"></ol><button type="button" class="primary" id="confirm34">Confirm</button> <button type="button" id="cancel34">Cancel</button></section>
+<div class="bar34"><details><summary>Action history</summary><div id="history34"></div><small>Last 10 confirmed actions in this tab. Reloading clears history.</small></details><button type="button" id="undo34">Undo last action</button></div><div class="quick"><button data-command="open KUMO">Open KUMO</button><button data-command="system briefing">System briefing</button><button data-command="show tasks">Tasks</button><button data-command="show agenda">Agenda</button><button data-command="help">Commands</button></div><div class="exchange"><div id="heard" class="heard" aria-live="polite" hidden></div><p id="response" class="response" role="status">Ready when you are.</p></div><details class="voice-settings"><summary>Voice settings</summary><div class="voice-options"><label class="check"><input id="spoken" type="checkbox" checked> Spoken responses</label><label class="voice-select">Voice<select id="voiceSelect" aria-label="Response voice"><option value="">Automatic (natural American male preferred)</option></select></label><button id="testVoice" type="button">Test voice</button></div><p id="voiceInfo" class="voice-note"></p><p class="voice-note">Your microphone is used only after you press Speak. Your browser may send audio to its speech-recognition service. This site does not store recordings or transcripts.</p></details></div><div class="metric"><strong id="activeCount">00</strong><span>Connected</span></div><div class="metric"><strong id="totalCount">00</strong><span>Projects</span></div></section>
 <section id="daily" class="daily" aria-labelledby="dailyHeading">
 <div class="modules-header"><div><h2 id="dailyHeading">Today’s workspace</h2><p id="plannerDate"></p></div><div class="layout-header-actions"><button id="collapseAll" type="button">Collapse all</button><button id="layoutEdit" type="button" aria-pressed="false">Customize layout</button><button id="layoutReset" type="button" hidden>Reset layout</button><button class="primary" id="dailyBrief" type="button"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h7"/><path d="m17 13 3 3-3 3"/></svg>Briefing</button></div></div><span id="layoutStatus" class="voice-note" role="status"></span>
 <div class="daily-metrics"><div><span>Due today</span><strong id="metricToday">0</strong><small id="metricOverdue">No overdue tasks</small></div><div><span>Completed today</span><strong id="metricDone">0</strong><small id="metricOpen">0 open tasks</small></div><div><span>Next appointment</span><strong id="metricNext" class="metric-next">None scheduled</strong><small id="metricNextTime">Your calendar is clear</small></div></div>
@@ -684,6 +686,7 @@ function command(raw){
  const valid=p=>/^https?:\/\//i.test(p[3]);
  const briefing=()=>respond(plannerBriefing());
  if(!word||/^(good morning|good afternoon|good evening|hello|hi)( genesis)?$/.test(word)||['system briefing','daily briefing','briefing','system status','status','give me a briefing','what is my status'].includes(word)){briefing();return}
+ if(window.action34?.(raw))return;
  if(plannerCommand(word,raw))return;
  if(/^(what time is it|time|current time|tell me the time|whats the time|what's the time)$/.test(word)){respond('It’s '+currentTime()+' here in South Africa.');return}
  if(/^(date|today's date|todays date|what is today'?s date|what date is it|what day is it|current date)$/.test(word)){respond('Today is '+currentDate()+'.');return}
@@ -696,7 +699,7 @@ function command(raw){
  const p=projects.find(p=>p[0].toLowerCase()===name);
  if(p){if(valid(p))respond('Coming right up. Opening '+p[0]+'.',()=>location.assign(p[3]));else respond(p[0]+' isn’t connected just yet. Add its web address in project settings and we’ll be good to go.');return}
  if(word.startsWith('find ')||word.startsWith('search for ')){select('All');searchTerm=word.replace(/^(find|search for)\s+/,'').trim();$('#search').value=searchTerm;render();(window.genesisRevealModule?.('modules'),$('#modules')).scrollIntoView({behavior:'smooth'});respond(projects.some(([name,type,desc])=>[name,type,desc].join(' ').toLowerCase().includes(searchTerm))?'Here’s what I found for '+searchTerm+'.':'Nothing turned up for '+searchTerm+'. Try another search.');return}
- respond('I didn’t quite catch that. Try asking for today’s briefing, your tasks, or a list of commands.');
+ window.chatDraft34(raw);
 }
 const micErrorMessages={'not-allowed':'Microphone permission denied. Allow microphone access in your browser settings, or type a command.','service-not-allowed':'Speech recognition is blocked by this browser. You can still type a command.','audio-capture':'No working microphone was detected. Check your input device.','no-speech':'No speech detected. Try again.','network':'Speech-recognition service could not connect. Use the typed command bar or try again.'};
 function startRecognition(){
@@ -738,7 +741,7 @@ $('#voiceSelect').addEventListener('change',()=>{putSetting('genesis.voice.uri',
 $('#testVoice').addEventListener('click',()=>{if(recognition)cancelRecording();$('#spoken').checked=true;putSetting('genesis.spoken','yes');respond('Everything’s set. Let’s see what we can get done today.')});
 if(supportsSpeech){populateVoices();synth.addEventListener?.('voiceschanged',populateVoices)}else $('#voiceInfo').textContent='Spoken responses are unavailable in this browser.';
 resting();
-$('#commandForm').addEventListener('submit',e=>{e.preventDefault();const field=$('#command');command(field.value);field.value='';});
+$('#commandForm').addEventListener('submit',e=>{e.preventDefault();const field=$('#command');const raw=field.value;field.value='';command(raw);});
 document.querySelectorAll('[data-command]').forEach(b=>b.addEventListener('click',()=>command(b.dataset.command)));
 
 
@@ -1660,7 +1663,7 @@ const {data,error}=await c.auth.getUser();if(error)throw error;user=data.user;co
 function run(fn){return async()=>{if(busy)return;setBusy(true);try{await fn()}catch(e){status('vaultCloudStatus',e?.message||'Cloud operation failed. Your local data is unchanged.',true)}finally{setBusy(false);showAuth()}}}
 
 let chatHistory=[],chatEpoch=0;
-const chat=q('#ai33'),field=q('#aiText'),thread=q('#aiThread'),result=q('#aiResult');
+const chat=q('#ai33'),field=q('#command'),thread=q('#aiThread'),result=q('#aiResult');
 function clearChat(){chatEpoch++;chatHistory=[];thread.replaceChildren();field.value='';result.textContent='';q('#aiSend').disabled=false}
 q('#aiClear').onclick=clearChat;
 q('#aiContext').onclick=()=>{
@@ -1691,6 +1694,8 @@ async function ask(check){
  }catch{if(epoch===chatEpoch)result.textContent='Chat is unavailable. Your commands still work.'}finally{if(epoch===chatEpoch&&!check)q('#aiSend').disabled=false}
 }
 chat.ontoggle=()=>{if(chat.open&&q('#aiSend').disabled===false)ask(true)};
+q('#aiSend').onclick=()=>{chat.open=true;if(!q('#aiSend').disabled)ask(false)};
+field.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();q('#commandForm').requestSubmit()}};
 q('#aiForm').onsubmit=e=>{e.preventDefault();if(!q('#aiSend').disabled)ask(false)};
 
 const AUTO='genesis.auto.v1',toggle=q('#vaultAuto');
@@ -1899,4 +1904,114 @@ function refresh(){
  if(!body.children.length)body.append(makeNode('small','',s.meeting?'Next meeting: '+dayLabel(s.meeting.date)+' at '+s.meeting.time+' · '+s.meeting.title:'No outstanding tasks or upcoming meetings.'));
 }
 const previous=renderPlanner;renderPlanner=function(){previous();refresh()};refresh();setInterval(refresh,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
-})();</script></body></html>
+})();</script><script>
+(function(){
+const node=id=>document.getElementById(id),box=node('review34'),list=node('list34'),entry=node('command'),log=node('history34');
+const norm=x=>x.trim().toLowerCase(),fmt=n=>String(n).padStart(2,'0'),clock=n=>fmt(Math.floor(n/60))+':'+fmt(n%60),mins=x=>Number(x.slice(0,2))*60+Number(x.slice(3,5));
+const days='sunday monday tuesday wednesday thursday friday saturday'.split(' ');
+function parseDate(x,today){
+ x=norm(x);const d=new Date(today+'T00:00:00Z');
+ if(/^\d{4}-\d\d-\d\d$/.test(x)){if(!Number.isFinite(Date.parse(x))||new Date(x).toISOString().slice(0,10)!==x)throw Error('Check the calendar date.');return x}
+ const i=days.indexOf(x.replace(/^next /,''));
+ if(i<0&&!['today','tomorrow'].includes(x))throw Error('Use today, tomorrow, a weekday or YYYY-MM-DD.');
+ d.setUTCDate(d.getUTCDate()+(i>=0?((i-d.getUTCDay()+7)%7||(x.startsWith('next ')?7:0)):Number(x==='tomorrow')));
+ return d.toISOString().slice(0,10)
+}
+function timeOf(x){
+ const m=norm(x).match(/^(\d{1,2})(?::(\d\d))?\s*(am|pm)?$/);
+ if(!m||+m[1]>23||+m[2]>59||(m[3]&&(+m[1]<1||+m[1]>12)))throw Error('Use a time like 10:30 or 2 pm.');
+ return clock((m[3]?+m[1]%12+(m[3]==='pm'?12:0):+m[1])*60+Number(m[2]||0))
+}
+function plan34(raw,items,cards,now){
+ const tasks=items.slice(),ps=cards.slice(),changes=[],today=now.date;
+ let project='';
+ const dateRx='(today|tomorrow|(?:next )?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|\\d{4}-\\d{2}-\\d{2})';
+ const dateEnd=new RegExp(' (?:on |by |for |due )?'+dateRx+'$','i');
+ function change(x,old){
+ if(!x.title||x.title.length>100)throw Error('Use a title of 1–100 characters.');
+ if(x.kind==='event'){
+ const start=Date.parse(x.date+'T'+x.time+':00+02:00');
+ if(x.date<today||x.date===today&&x.time<=now.time)throw Error('Choose a future appointment.');
+ const clash=tasks.find(y=>{if(y.kind!=='event'||y.id===x.id)return false;const t=Date.parse(y.date+'T'+y.time+':00+02:00');return start<t+(y.durationMinutes||30)*60000&&t<start+(x.durationMinutes||30)*60000});
+ if(clash)throw Error('Schedule conflict with '+clash.title+' at '+clash.time+'. Choose another time.');
+ }
+ if(old)tasks[tasks.indexOf(old)]=x;else tasks.push(x);
+ changes.push([old?(x.done?'Complete':'Move'):'Add '+x.kind,x.title,x.project,old&&!x.done?old.date+' '+(old.time||'')+' →':'',x.date,x.time,x.durationMinutes?x.durationMinutes+' min':''].filter(Boolean).join(' · '))
+ }
+ const clauses=raw.replace(/around my existing meetings and schedule/i,"around my existing meetings schedule").replace(/^(?:(?:hey |ok )?genesis[ ,]+)?(?:please )?/i,'').replace(/[.!]$/,'').split(/\s*(?:;|\n|,? (?:and then|then|and) (?=(?:add|create|schedule|remind|remember|move|book|complete|reserve)\b))\s*/i).filter(Boolean);
+ if(clauses.length>10)throw Error('Choose up to 10 actions at a time.');
+ for(let line of clauses){
+ let m=line.match(/^(?:add|create|new)(?: a)?(?: new)? project(?: called| named)?[: ]+(.+)$/i);
+ if(m){project=m[1].trim();if(!project||project.length>60||ps.some(p=>norm(p[0])===norm(project)))throw Error('Use a unique project name up to 60 characters.');ps.push([project,'App','','']);changes.push('Create project · '+project+' · App');continue}
+ if(/^(?:remind me to|(?:add|create) (?:a )?task) .* at \d/i.test(line))throw Error('For timed reminders, use schedule with a day and time.');const tag=line.match(/ (?:for project|in project|in|for) (.+)$/i);
+ if(tag){const p=ps.find(x=>norm(x[0])===norm(tag[1]));if(p){project=p[0];line=line.slice(0,tag.index)}else if(/ (in|for) project /i.test(tag[0]))throw Error('Project not found. Use its exact name.')}
+ const base=()=>({id:plannerId(),project,details:'',date:'',time:'',done:false,priority:'normal',completedDate:'',updated:new Date().toISOString()});
+ if((m=line.match(/^(?:remember(?: that)?|add (?:a )?(?:note|memory))[: ]+(.+)$/i))){change({...base(),kind:'note',title:m[1],category:/^i (prefer|like|want|usually|always)\b/i.test(m[1])?'Preference':'General'});continue}
+ if((m=line.match(/^(?:complete|finish|mark as done) (?:task )?(.+)$/i))){const found=tasks.filter(t=>t.kind==='task'&&!t.done&&norm(t.title)===norm(m[1]));if(found.length!==1)throw Error('Use the exact title of one open task.');change({...found[0],done:true,completedDate:today},found[0]);continue}
+ if((m=line.match(new RegExp('^(?:move|reschedule) (.+?) to '+dateRx+'(?: at (.+))?$','i')))){
+ const date=parseDate(m[2],today),bulk=/^(?:all )?(?:my )?(?:morning |afternoon )?(meetings|appointments)$/i.test(m[1]);
+ const matches=tasks.filter(t=>bulk?t.kind==='event'&&t.date===today&&t.time>now.time&&(!/afternoon/i.test(m[1])||t.time>='12:00')&&(!/morning/i.test(m[1])||t.time<'12:00'):['task','event'].includes(t.kind)&&!t.done&&norm(t.title)===norm(m[1].replace(/^(?:meeting|task) /i,'')));
+ if(!matches.length||!bulk&&matches.length!==1||matches.length>10)throw Error('No unique match. Use an exact title or up to ten remaining meetings today.');
+ for(const t of matches){if(t.kind==='task'&&m[3])throw Error('Tasks support a due date only.');change({...t,date,time:m[3]?timeOf(m[3]):t.time},t)}continue}
+ if((m=line.match(new RegExp('^(?:plan (?:my )?'+dateRx+' around my existing meetings )?(?:reserve|schedule|block) (one|two|three|[1-8]) hours? for (.+)$','i')))){
+ const tail=m[3].match(dateEnd),date=parseDate(m[1]||tail?.[1]||'today',today),title=tail?m[3].slice(0,tail.index):m[3],durationMinutes=60*({one:1,two:2,three:3}[norm(m[2])]||Number(m[2]));
+ let ok=false;for(let i=480;i+durationMinutes<=1080;i+=15){if(date===today&&clock(i)<=now.time)continue;try{change({...base(),kind:'event',title,date,time:clock(i),durationMinutes});ok=true;break}catch(e){if(!e.message.startsWith('Schedule conflict'))throw e}}
+ if(!ok)throw Error('No free block between 08:00 and 18:00 SAST. Try another day.');continue}
+ if((m=line.match(/^(?:schedule|book|add|create) (?:an? )?(.+?) at (.+?)(?: for (\d+) (minutes?|mins?|hours?))?$/i))){
+ const tail=m[1].match(dateEnd);if(!tail)throw Error('Include a date before the time, e.g. Friday at 10:00.');
+ const durationMinutes=m[3]?Number(m[3])*(/^hour/i.test(m[4])?60:1):30;if(durationMinutes<1||durationMinutes>1440)throw Error('Check the duration.');
+ change({...base(),kind:'event',title:m[1].slice(0,tail.index).replace(/^(meeting|appointment|event) (called |named )?/i,''),date:parseDate(tail[1],today),time:timeOf(m[2]),durationMinutes});continue}
+ if((m=line.match(/^(?:remind me to|(?:new|add|create)(?: a)? task(?: called| named)?)[: ]+(.+)$/i))){
+ const tail=m[1].match(dateEnd);change({...base(),kind:'task',title:tail?m[1].slice(0,tail.index):m[1],date:tail?parseDate(tail[1],today):''});continue}
+ throw Error('I need more detail. Separate actions with a semicolon and include a title for each one.')
+ }
+ if(changes.length>10)throw Error('Choose up to 10 changes.');if(!changes.length)throw Error('Enter an action first.');
+ return {tasks,ps,changes}
+}
+
+let pending=null,history=[],version=0;
+const state=()=>JSON.stringify([plannerItems,projects]),stored=()=>JSON.stringify([localStorage.getItem(plannerKey),localStorage.getItem(key)]);
+let baseline34=true;
+window.addEventListener('storage',e=>{if(!e.key||[key,plannerKey].includes(e.key)){version++;baseline34=null}});
+function showLog(){
+ log.replaceChildren();for(const x of history)log.append(makeNode('p','',x.label));if(!history.length)log.textContent='No actions yet. Try “Create project Demo; add task Review tomorrow”.';
+ node('undo34').disabled=!history.length
+}
+function dismiss(){pending=null;box.hidden=true;list.replaceChildren()}
+function preview(raw,undo=false){
+ dismiss();const last=history[0];
+ if(undo&&(!last||last.after!==state())){respond('Undo unavailable. The workspace has changed or there is no recent action.');return}
+ try{
+ const plan=undo?{tasks:last.tasks,ps:last.ps,changes:['Undo · '+last.label]}:plan34(raw,plannerItems,projects,sastParts());
+ pending={...plan,before:state(),storage:stored(),version,undo,raw,day:sastParts().date};
+ for(const s of plan.changes)list.append(makeNode('li','',s));
+ box.hidden=false;box.scrollIntoView({block:'nearest'});feedback('Review changes below. Nothing saved yet.');resting()
+ }catch(e){entry.value=raw;respond(e.message)}
+}
+function commit(){
+ const p=pending;if(!p){respond('No changes are waiting for confirmation.');return}
+ if(p.tasks.some(x=>x.kind==='event'&&!p.undo&&!plannerItems.includes(x)&&x.date===sastParts().date&&x.time<=sastParts().time)||p.version!==version||baseline34===null||p.before!==state()||p.storage!==stored()||p.day!==sastParts().date){dismiss();respond('Workspace changed. Refresh and review the action again.');return}
+ const old=localStorage.getItem(key),before={tasks:plannerItems,ps:projects,label:p.changes.join(' / ')};
+ const projectsChanged=JSON.stringify(projects)!==JSON.stringify(p.ps);
+ try{
+ if(projectsChanged)localStorage.setItem(key,JSON.stringify(p.ps));
+ if(p.undo){localStorage.setItem(plannerKey,JSON.stringify(p.tasks));plannerItems=p.tasks}else if(!setPlannerItems(p.tasks))throw Error('Unable to save');
+ }catch{if(projectsChanged){if(old===null)localStorage.removeItem(key);else localStorage.setItem(key,old)}dismiss();respond('Could not save the action. Check browser storage.');return}
+ projects=p.ps;before.after=state();
+ if(p.undo){history.shift();}else{history.unshift(before);history.length=Math.min(10,history.length)}
+ dismiss();showLog();render();respond(p.undo?'Last action undone.':p.changes.length+' change'+(p.changes.length===1?'':'s')+' saved on this device.')
+}
+node('confirm34').onclick=commit;
+function cancel(){if(pending&&!pending.undo)entry.value=pending.raw;dismiss();feedback('Cancelled. No changes saved.');resting()}
+node('cancel34').onclick=cancel;node('undo34').onclick=()=>preview('',true);showLog();
+window.action34=raw=>{
+ const s=raw.trim().replace(/^(?:(?:hey |ok )?genesis[ ,]+)?(?:please )?/i,'').replace(/[.!]$/,'');
+ if(pending&&!/^(confirm|cancel)$/i.test(s))dismiss();if(/^confirm$/i.test(s)){commit();return true}
+ if(/^cancel$/i.test(s)&&pending){cancel();return true}
+ if(/^undo(?: my)?(?: last)?(?: action)?$/i.test(s)){preview('',true);return true}
+ if(/^(?:remind me to |remember |complete |finish |mark as done |move |reschedule |plan (?:my )?\w+ around |reserve |block |schedule |book |(?:add|create|new) (?:an? )?(?:new )?(?:project|task|note|memory|event|appointment) .+)/i.test(s)){preview(s);return true}
+ return false
+};
+window.chatDraft34=raw=>{entry.value=raw;node('ai33').open=true;feedback('Use Ask AI to send this message to Cloudflare.');resting();entry.focus()};
+})();
+</script></body></html>
