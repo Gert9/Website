@@ -54,6 +54,119 @@ body[data-voice-state="speaking"] .cube-face{border-color:#e4fbff;box-shadow:0 0
 #palette{width:min(620px,94%);padding:17px}.palette-top{display:flex;align-items:center;justify-content:space-between;gap:9px}.palette-top h2{font-size:18px;margin:0}.palette-top button{padding:5px 9px}#paletteInput{margin:14px 0 10px;font-size:16px}#paletteResults{display:flex;flex-direction:column;gap:5px;max-height:54vh;overflow:auto}.palette-item{display:flex;text-align:left;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:10px;background:#0b1624;border-color:#27394c}.palette-item[aria-selected=true]{background:#1b354d;border-color:#71d7ff}.palette-item span:first-child{overflow-wrap:anywhere;min-width:0}.palette-item small{color:#92adc5;font-size:10px;flex:none}.palette-hint{margin:10px 0 0;font-size:11px;color:#8da6bc}
 @media(max-width:680px){.l2-layout{grid-template-columns:1fr}.l2-layout>.wide{grid-column:auto}.layout-header-actions button{padding:8px;font-size:11px}.cal-cell{min-height:51px}.telemetry-grid strong{font-size:21px}.cal-head button{padding:6px}.orb-wrap .core{transform:none}}
 @media(prefers-reduced-motion:reduce){.orb-wrap .core{transition:none;transform:none}}
+
+/* Toastify 1.12.0 — vendored from https://github.com/apvarun/toastify-js (MIT).
+MIT License
+
+Copyright (c) 2018 apvarun
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+/*!
+ * Toastify js 1.12.0
+ * https://github.com/apvarun/toastify-js
+ * @license MIT licensed
+ *
+ * Copyright (C) 2018 Varun A P
+ */
+
+.toastify {
+    padding: 12px 20px;
+    color: #ffffff;
+    display: inline-block;
+    box-shadow: 0 3px 6px -1px rgba(0, 0, 0, 0.12), 0 10px 36px -4px rgba(77, 96, 232, 0.3);
+    background: -webkit-linear-gradient(315deg, #73a5ff, #5477f5);
+    background: linear-gradient(135deg, #73a5ff, #5477f5);
+    position: fixed;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.215, 0.61, 0.355, 1);
+    border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    max-width: calc(50% - 20px);
+    z-index: 2147483647;
+}
+
+.toastify.on {
+    opacity: 1;
+}
+
+.toast-close {
+    background: transparent;
+    border: 0;
+    color: white;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1em;
+    opacity: 0.4;
+    padding: 0 5px;
+}
+
+.toastify-right {
+    right: 15px;
+}
+
+.toastify-left {
+    left: 15px;
+}
+
+.toastify-top {
+    top: -150px;
+}
+
+.toastify-bottom {
+    bottom: -150px;
+}
+
+.toastify-rounded {
+    border-radius: 25px;
+}
+
+.toastify-avatar {
+    width: 1.5em;
+    height: 1.5em;
+    margin: -7px 5px;
+    border-radius: 2px;
+}
+
+.toastify-center {
+    margin-left: auto;
+    margin-right: auto;
+    left: 0;
+    right: 0;
+    max-width: fit-content;
+    max-width: -moz-fit-content;
+}
+
+@media only screen and (max-width: 360px) {
+    .toastify-right, .toastify-left {
+        margin-left: auto;
+        margin-right: auto;
+        left: 0;
+        right: 0;
+        max-width: fit-content;
+    }
+}
+
+/* Level 2.1 */
+.proto-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.proto-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.proto-card{border:1px solid #294257;border-radius:10px;background:#0c1826;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}.proto-card strong{color:#d4eeff;font-size:14px;overflow-wrap:anywhere}.proto-card small{color:#93acc2;line-height:1.4;overflow-wrap:anywhere;font-size:11px}.proto-card .row{margin-top:auto;justify-content:flex-start;flex-wrap:wrap;gap:6px}.proto-card button{padding:6px 10px;font-size:11px}.proto-card .primary{background:#214b65;color:#cbf4ff;border-color:#417e9c}.proto-card .primary:hover{background:#32708b}.proto-result{margin-top:12px;border:1px solid #31546a;background:linear-gradient(140deg,#122a3c,#0b1724);border-radius:10px;padding:12px;min-width:0}.proto-result h4{margin:0 0 8px;font-size:14px;color:#b5e9ff}.proto-result p{font-size:12px;line-height:1.5;color:#b3c9dc;margin:5px 0;overflow-wrap:anywhere;white-space:pre-wrap}.proto-result .result-row{padding:8px 0;border-bottom:1px solid #294257}.proto-result .result-row:last-child{border:0}.proto-result a,.proto-result button{font-size:11px;padding:5px 9px;margin-top:5px}.proto-result .result-links{display:flex;gap:6px;flex-wrap:wrap}.focus-timer{margin-top:13px;border-top:1px solid #2d4357;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.focus-timer .time{font:600 28px Consolas,monospace;color:#a2eaff;font-variant-numeric:tabular-nums}.focus-timer small{display:block;color:#94acc3;font-size:11px;margin:0 0 4px}.focus-buttons{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.focus-buttons button{padding:7px 9px;font-size:11px}.focus-buttons select,#protocolStep{background:#0b1624;color:#dcecff;border:1px solid #30495f;padding:7px;border-radius:7px;font-size:12px}.sentinel-settings{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 12px;color:#a6bed1;font-size:12px}.sentinel-settings input{accent-color:#71d7ff}.sentinel-settings button{font-size:11px;padding:6px 9px}.sentinel-list{display:flex;flex-direction:column;gap:7px;max-height:385px;overflow:auto}.alert-entry{border:1px solid #294257;background:#0c1826;border-radius:9px;padding:10px;display:flex;align-items:center;gap:8px;min-width:0}.alert-entry .signal{width:8px;height:8px;flex:none;border-radius:50%;background:#79caff;box-shadow:0 0 9px #79caff55}.alert-entry.overdue .signal{background:#ffae91;box-shadow:0 0 9px #ffae9155}.alert-entry .alert-body{flex:1;min-width:0}.alert-body strong{font-size:13px;display:block;overflow-wrap:anywhere}.alert-body small{font-size:11px;color:#91a9c0;overflow-wrap:anywhere}.alert-entry button{padding:6px;font-size:11px;flex:none}.sentinel-count{font:600 11px Consolas,monospace;color:#7bd9ff;border:1px solid #3b718b;background:#133146;padding:3px 7px;border-radius:5px}.sentinel-note{color:#91a9c0;font-size:11px;line-height:1.45;margin:12px 0 0}.toastify.genesis-toast{background:#12283c;border:1px solid #4f91b1;color:#d9f3ff;box-shadow:0 12px 35px #0009;border-radius:11px;font:13px/1.5 "Segoe UI",Arial,sans-serif;max-width:min(390px,calc(100vw - 28px));overflow-wrap:anywhere}.toastify.genesis-toast .toast-close{background:transparent;padding:3px 6px;color:#b7dcf4;border:0;margin-left:6px}.toastify.genesis-toast:hover{border-color:#8be0ff}#protocolDialog{width:min(580px,94%)}.step-add{display:flex;gap:8px;align-items:center}.step-add select{flex:1;min-width:0;margin:0}.step-add button{padding:9px 10px}.step-list{display:flex;flex-direction:column;gap:6px;margin:12px 0;max-height:260px;overflow:auto}.step-row{display:flex;align-items:center;gap:5px;border:1px solid #2a455b;padding:7px 8px;border-radius:7px;background:#0b1724}.step-row span{flex:1;font-size:12px;overflow-wrap:anywhere}.step-row button{padding:5px 8px;font-size:11px}
+@media(max-width:680px){.proto-list{grid-template-columns:1fr}.focus-timer .time{font-size:23px}.alert-entry{flex-wrap:wrap}}
 </style></head><body>
 <div class="shell">
 <header><div class="brand"><div class="brandmark" aria-hidden="true">G</div><div><strong>G.E.N.E.S.I.S.</strong><div class="brand-sub">Personal command centre</div></div></div><div class="clock"><time id="clock"></time><small>SAST · SOUTH AFRICA</small></div></header>
@@ -63,11 +176,11 @@ body[data-voice-state="speaking"] .cube-face{border-color:#e4fbff;box-shadow:0 0
 <section id="daily" class="daily" aria-labelledby="dailyHeading">
 <div class="modules-header"><div><h2 id="dailyHeading">Today’s workspace</h2><p id="plannerDate"></p></div><div class="layout-header-actions"><button id="layoutEdit" type="button" aria-pressed="false">Customize layout</button><button id="layoutReset" type="button" hidden>Reset layout</button><button class="primary" id="dailyBrief" type="button"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h7"/><path d="m17 13 3 3-3 3"/></svg>Briefing</button></div></div><span id="layoutStatus" class="voice-note" role="status"></span>
 <div class="daily-metrics"><div><span>Due today</span><strong id="metricToday">0</strong><small id="metricOverdue">No overdue tasks</small></div><div><span>Completed today</span><strong id="metricDone">0</strong><small id="metricOpen">0 open tasks</small></div><div><span>Next appointment</span><strong id="metricNext" class="metric-next">None scheduled</strong><small id="metricNextTime">Your calendar is clear</small></div></div>
-<div class="l2-nav"><button type="button" onclick="document.getElementById('tasks').scrollIntoView()">Mission Control</button><button type="button" onclick="document.getElementById('calendar').scrollIntoView()">Chronos</button><button type="button" onclick="document.getElementById('notes').scrollIntoView()">Archive</button><button type="button" onclick="document.getElementById('telemetry').scrollIntoView()">Telemetry</button><button type="button" onclick="document.getElementById('modules').scrollIntoView()">Projects</button></div><div id="workspaceGrid" class="l2-layout">
+<div class="l2-nav"><button type="button" onclick="document.getElementById('tasks').scrollIntoView()">Mission Control</button><button type="button" onclick="document.getElementById('calendar').scrollIntoView()">Chronos</button><button type="button" onclick="document.getElementById('notes').scrollIntoView()">Archive</button><button type="button" onclick="document.getElementById('telemetry').scrollIntoView()">Telemetry</button><button type="button" onclick="document.getElementById('protocols').scrollIntoView()">Protocols</button><button type="button" onclick="document.getElementById('sentinel').scrollIntoView()">Sentinel</button><button type="button" onclick="document.getElementById('modules').scrollIntoView()">Projects</button></div><div id="workspaceGrid" class="l2-layout">
 <section class="planner-card" id="tasks" aria-labelledby="tasksTitle"><div class="planner-heading"><div><h3 id="tasksTitle">Tasks</h3><p>Set your priorities and track progress.</p></div><button class="button planner-add" type="button" data-add-item="task"><span aria-hidden="true">＋</span> Task</button></div><div class="planner-tabs" id="taskTabs" aria-label="Task filters"><button type="button" data-task-filter="open" aria-pressed="true">Open</button><button type="button" data-task-filter="today" aria-pressed="false">Today</button><button type="button" data-task-filter="done" aria-pressed="false">Completed</button><button type="button" data-task-filter="all" aria-pressed="false">All</button></div><div id="taskList" class="planner-list"></div></section>
 <section class="planner-card" id="agenda" aria-labelledby="agendaTitle"><div class="planner-heading"><div><h3 id="agendaTitle">Agenda</h3><p>Appointments and planned activities.</p></div><button class="button planner-add" type="button" data-add-item="event"><span aria-hidden="true">＋</span> Event</button></div><div class="planner-tabs" aria-label="Agenda filters"><button type="button" data-event-filter="upcoming" aria-pressed="true">Upcoming</button><button type="button" data-event-filter="all" aria-pressed="false">All</button></div><div id="eventList" class="planner-list"></div></section>
 <section class="planner-card" id="calendar" aria-labelledby="calTitle"><div class="planner-heading"><div><h3 id="calTitle">Chronos · Calendar</h3><p>Schedule and review your tasks and appointments.</p></div></div><div class="cal-head"><button id="calPrev" type="button" aria-label="Previous month">‹</button><strong id="calMonth"></strong><button id="calToday" type="button">Today</button><button id="calNext" type="button" aria-label="Next month">›</button></div><div class="cal-days" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div><div class="cal-grid" id="calGrid"></div><div class="cal-detail"><div class="row"><strong id="calSelected"></strong><div><button type="button" id="calTask">+ Task</button> <button type="button" id="calAdd">+ Event</button></div></div><div id="calEntries" class="planner-list"></div></div></section><section class="planner-card" id="telemetry" aria-labelledby="teleTitle"><div class="planner-heading"><div><h3 id="teleTitle">Telemetry</h3><p>Progress across your workspace.</p></div></div><div class="telemetry-grid"><div><strong id="teleOpen">0</strong><span>Open tasks</span></div><div><strong id="teleDone">0</strong><span>Completed</span></div><div><strong id="teleEvents">0</strong><span>Upcoming events</span></div></div><div class="telemetry-progress"><span>Task completion</span><div id="teleProgress" class="progress-track" role="progressbar" aria-label="Task completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="teleFill"></i></div><strong id="telePercent">0%</strong></div></section>
-<section class="planner-card notes-card" id="notes" aria-labelledby="notesTitle"><div class="planner-heading"><div><h3 id="notesTitle">Notes &amp; ideas</h3><p>Capture useful context and ideas for later.</p></div><button class="button planner-add" type="button" data-add-item="note"><span aria-hidden="true">＋</span> Note</button></div><div id="noteList" class="note-list"></div></section></div>
+<section class="planner-card" id="protocols" aria-labelledby="protocolTitle"><div class="planner-heading"><div><h3 id="protocolTitle">Protocol Engine</h3><p>Run a routine or build your own.</p></div><button class="planner-add" type="button" id="protocolNew">+ Protocol</button></div><div class="proto-list" id="protocolList"></div><p class="voice-note" id="protocolStatus" role="status"></p><div id="protocolResult" class="proto-result" hidden aria-live="polite"></div><div class="focus-timer"><div><small id="focusState">Ready for focus</small><span class="time" id="focusClock">25:00</span></div><div class="focus-buttons"><select id="focusDuration" aria-label="Focus duration"><option value="5">5 min</option><option value="15">15 min</option><option value="25" selected>25 min</option><option value="45">45 min</option><option value="60">60 min</option></select><button id="focusStart" class="primary" type="button">Start</button><button id="focusReset" type="button">Reset</button></div></div></section><section class="planner-card" id="sentinel" aria-labelledby="sentinelTitle"><div class="planner-heading"><div><h3 id="sentinelTitle">Sentinel <span id="sentinelCount" class="sentinel-count">0</span></h3><p>Due tasks, upcoming appointments and focus reminders.</p></div></div><div class="sentinel-settings"><label><input id="sentinelPopups" type="checkbox" checked> Pop-up alerts</label><button id="sentinelTest" type="button">Test alert</button></div><div id="sentinelStatus" class="voice-note" role="status"></div><div id="sentinelList" class="sentinel-list"></div><p class="sentinel-note">Appointments trigger an alert within 15 minutes of their start. Reminders operate while this page is open; no background or push service is connected.</p></section><section class="planner-card notes-card" id="notes" aria-labelledby="notesTitle"><div class="planner-heading"><div><h3 id="notesTitle">Notes &amp; ideas</h3><p>Capture useful context and ideas for later.</p></div><button class="button planner-add" type="button" data-add-item="note"><span aria-hidden="true">＋</span> Note</button></div><div id="noteList" class="note-list"></div></section></div>
 </section>
 <section id="modules"><div class="modules-header"><div><h2>Your projects</h2><p>Apps and websites connected to your workspace.</p></div><button class="primary" id="add"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>Add project</button></div><div class="toolbar"><nav aria-label="Filter projects"><button aria-pressed="true">All</button><button aria-pressed="false">Apps</button><button aria-pressed="false">Websites</button></nav><label class="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="search" type="search" placeholder="Search projects" aria-label="Search projects"></label></div><section id="grid" aria-live="polite"></section></section>
 </main><footer><span>G.E.N.E.S.I.S.</span><span>Projects, tasks, agenda and notes are saved in this browser. No calendar or cloud sync yet.</span></footer>
@@ -75,6 +188,7 @@ body[data-voice-state="speaking"] .cube-face{border-color:#e4fbff;box-shadow:0 0
 <dialog><form><h2 id="heading"></h2><label>Project name<input name="title" maxlength="60" required pattern=".*\S.*"></label><label>Type<select name="kind"><option>App</option><option>Website</option></select></label><label>Description<input name="description" maxlength="100"></label><label>Project URL<input type="url" name="url" placeholder="https://example.com" pattern="https?://.+" title="Use an http or https address"></label><p>Leave the URL blank for a placeholder. Changes are saved only in this browser.</p><div class="row"><button type="button" id="remove">Delete</button><button type="button" id="cancel">Cancel</button><button class="primary">Save</button></div></form></dialog>
 <dialog id="plannerDialog"><form id="plannerForm"><h2 id="plannerDialogTitle">New task</h2><label>Title<input name="title" id="planTitle" maxlength="100" required placeholder="What needs your attention?"></label><label id="planDetailsLabel">Details<textarea name="details" id="planDetails" maxlength="2000" rows="4" placeholder="Optional details"></textarea></label><div class="plan-field-row"><label id="planDateWrap">Date<input name="date" id="planDate" type="date"></label><label id="planTimeWrap">Time (SAST)<input name="time" id="planTime" type="time"></label></div><div class="plan-field-row"><label id="planPriorityWrap">Priority<select id="planPriority" name="priority"><option value="high">High</option><option value="normal" selected>Normal</option><option value="low">Low</option></select></label><label id="planProjectWrap">Project<select name="project" id="planProject"><option value="">No project</option></select></label></div><p id="planError" role="alert" class="plan-error" hidden></p><div class="row"><button type="button" id="planRemove">Delete</button><div class="dialog-actions"><button type="button" id="planCancel">Cancel</button><button class="primary" type="submit">Save</button></div></div></form></dialog>
 <dialog id="palette" aria-labelledby="paletteTitle"><div class="palette-top"><h2 id="paletteTitle">Command Center</h2><button id="paletteClose" type="button" aria-label="Close search">Esc</button></div><input id="paletteInput" type="search" autocomplete="off" placeholder="Search commands, projects, tasks, appointments, notes" aria-label="Universal search"><div id="paletteResults" role="listbox" aria-label="Search results"></div><p class="palette-hint">↑ ↓ navigate · Enter open · Esc close</p></dialog>
+<dialog id="protocolDialog"><form id="protocolForm"><h2 id="protocolEditorTitle">Create protocol</h2><label>Protocol name<input id="protocolName" maxlength="50" placeholder="e.g. Morning planning" required></label><div class="step-add"><select id="protocolStep" aria-label="Protocol action"></select><button type="button" id="protocolAddStep">+ Action</button></div><div id="protocolSteps" class="step-list"></div><p class="plan-error" id="protocolError" role="alert" hidden></p><div class="row"><button type="button" id="protocolDelete" hidden>Delete</button><div class="dialog-actions"><button type="button" id="protocolCancel">Cancel</button><button type="submit" class="primary">Save protocol</button></div></div></form></dialog>
 <script>
 // Public defaults. Set url to a published address to activate a card.
 const defaults = [
@@ -328,7 +442,7 @@ function command(raw){
  if(plannerCommand(word,raw))return;
  if(/^(what time is it|time|current time|tell me the time|whats the time|what's the time)$/.test(word)){respond('It’s '+currentTime()+' here in South Africa.');return}
  if(/^(date|today's date|todays date|what is today'?s date|what date is it|what day is it|current date)$/.test(word)){respond('Today is '+currentDate()+'.');return}
- if(['help','commands','show commands','what can you do','list commands'].includes(word)){respond('I can open projects, find apps, show tasks, agenda and notes, add a task, appointment or note, or suggest your next priority. Try asking what’s on today or for a system briefing.');return}
+ if(['help','commands','show commands','what can you do','list commands'].includes(word)){respond('I can open projects, find apps, show tasks, agenda and notes, add a task, appointment or note, or suggest your next priority. Try asking for a system briefing, initiate morning protocol, or show alerts.');return}
  if(['add project','add a project','add a new project','new project','add','create project','create a project'].includes(word)){edit(-1);respond('Of course. The project editor is open. Let’s give the new project a name.');return}
  const filters={'show apps':'Apps','show my apps':'Apps','show websites':'Websites','show my websites':'Websites','show all':'All','show projects':'All','show my projects':'All','projects':'All','project dashboard':'All'};
  if(filters[word]){select(filters[word]);$('#modules').scrollIntoView({behavior:'smooth'});respond(filters[word]==='All'?'Here’s your full project list.':filters[word]==='Apps'?'Here are your apps.':'Here are your websites.');return}
@@ -551,7 +665,7 @@ render()
 (function(){
 'use strict';
 const q=s=>document.querySelector(s), make=makeNode;
-const workspace=q('#workspaceGrid'), cards=['tasks','agenda','calendar','telemetry','notes'].map(id=>q('#'+id));
+const workspace=q('#workspaceGrid'), cards=['tasks','agenda','calendar','telemetry','protocols','sentinel','notes'].map(id=>q('#'+id));
 const defaults2={order:cards.map(c=>c.id),wide:['notes']};
 let layout=JSON.parse(JSON.stringify(defaults2));try {const old=JSON.parse(localStorage.getItem('genesis.layout.v2')||'null');if(old&&Array.isArray(old.order)&&Array.isArray(old.wide)){layout.order=[...new Set(old.order.filter(id=>defaults2.order.includes(id)).concat(defaults2.order))];layout.wide=old.wide.filter(id=>defaults2.order.includes(id))}}catch{}
 function applyLayout(save=false){for(const id of layout.order){const el=q('#'+id);workspace.append(el);el.classList.toggle('wide',layout.wide.includes(id));const b=el.querySelector('[data-size]');b.textContent=layout.wide.includes(id)?'Half width':'Full width';b.setAttribute('aria-pressed',String(layout.wide.includes(id)))}if(save){try{localStorage.setItem('genesis.layout.v2',JSON.stringify(layout));q('#layoutStatus').textContent='Layout saved.'}catch{q('#layoutStatus').textContent='Layout could not be saved.'}}}
@@ -576,7 +690,7 @@ function drawTelemetry(){const tasks=listTasks(),done=tasks.filter(t=>t.done).le
 const oldRenderPlanner=renderPlanner;renderPlanner=function(){oldRenderPlanner();drawCal();drawTelemetry()};
 const palette=q('#palette'),input=q('#paletteInput'),results=q('#paletteResults');let matches=[],active=0,returnFocus=null;
 const actions=[['Daily briefing','system briefing'],['Open tasks','show tasks'],['Open agenda','show agenda'],['Open notes','show notes'],['Add task','add task'],['Add appointment','add appointment'],['Add note','add note'],['Add project','add project'],['Show projects','show projects'],['What should I do next?','next task']];
-function catalog(){return [...actions.map(([title,value])=>({title,detail:value,type:'Command',run:()=>command(value)})),{title:'Open calendar',detail:'Chronos monthly schedule',type:'Module',run:()=>q('#calendar').scrollIntoView({behavior:'smooth'})},{title:'Customize layout',detail:'reorder resize modules',type:'Module',run:()=>{q('#daily').scrollIntoView({behavior:'smooth'});if(!workspace.classList.contains('editing'))q('#layoutEdit').click()}},...projects.map((p,i)=>({title:p[0],detail:p[1]+' '+p[2],type:'Project',run:()=>/^https?:\/\//i.test(p[3])?location.assign(p[3]):edit(i)})),...plannerItems.map(p=>({title:p.title,detail:[p.details,p.project,p.date].filter(Boolean).join(' '),type:p.kind==='event'?'Appointment':p.kind==='task'?'Task':'Note',run:()=>openPlannerEditor(p.kind,p.id)}))]}
+function catalog(){return [...(window.genesisProtocolCatalog?window.genesisProtocolCatalog():[]),...actions.map(([title,value])=>({title,detail:value,type:'Command',run:()=>command(value)})),{title:'Open calendar',detail:'Chronos monthly schedule',type:'Module',run:()=>q('#calendar').scrollIntoView({behavior:'smooth'})},{title:'Customize layout',detail:'reorder resize modules',type:'Module',run:()=>{q('#daily').scrollIntoView({behavior:'smooth'});if(!workspace.classList.contains('editing'))q('#layoutEdit').click()}},...projects.map((p,i)=>({title:p[0],detail:p[1]+' '+p[2],type:'Project',run:()=>/^https?:\/\//i.test(p[3])?location.assign(p[3]):edit(i)})),...plannerItems.map(p=>({title:p.title,detail:[p.details,p.project,p.date].filter(Boolean).join(' '),type:p.kind==='event'?'Appointment':p.kind==='task'?'Task':'Note',run:()=>openPlannerEditor(p.kind,p.id)}))]}
 function distance(a,b){let prev=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const cur=[i];for(let j=1;j<=b.length;j++)cur[j]=Math.min(cur[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]!==b[j-1]));prev=cur}return prev[b.length]}
 function score(item,query){const title=item.title.toLowerCase(),hay=(title+' '+item.detail).toLowerCase();if(title===query)return 100;if(title.startsWith(query))return 90;if(title.includes(query))return 80;if(hay.includes(query))return 65;const words=hay.split(/[^\p{L}\p{N}]+/u).filter(Boolean);let total=0;for(const token of query.split(/\s+/)){if(hay.includes(token)){total+=20;continue}if(token.length<3||!words.some(w=>Math.abs(w.length-token.length)<=2&&distance(token,w)<= (token.length>=5?2:1)))return 0;total+=10}return Math.min(60,total)}
 function choose(i){if(!matches[i])return;const item=matches[i];palette.close();item.run()}
@@ -587,6 +701,527 @@ q('#paletteOpen').onclick=()=>openPalette();q('#paletteClose').onclick=()=>palet
 window.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(palette.open)palette.close();else openPalette()}});
 const originalPlannerCommand=plannerCommand;plannerCommand=function(word,raw){if(['calendar','show calendar','open calendar','chronos'].includes(word)){q('#calendar').scrollIntoView({behavior:'smooth'});respond('Here is your calendar.');return true}if(/^(?:search all|find anything)\s+/.test(word)){openPalette(word.replace(/^(?:search all|find anything)\s+/,''));resting();return true}if(['command center','command centre','universal search','search'].includes(word)){openPalette();resting();return true}return originalPlannerCommand(word,raw)};
 drawCal();drawTelemetry();
+})();
+
+</script><script>
+/*!
+ * Toastify js 1.12.0
+ * https://github.com/apvarun/toastify-js
+ * @license MIT licensed
+ *
+ * Copyright (C) 2018 Varun A P
+ */
+(function(root, factory) {
+  if (typeof module === "object" && module.exports) {
+    module.exports = factory();
+  } else {
+    root.Toastify = factory();
+  }
+})(this, function(global) {
+  // Object initialization
+  var Toastify = function(options) {
+      // Returning a new init object
+      return new Toastify.lib.init(options);
+    },
+    // Library version
+    version = "1.12.0";
+
+  // Set the default global options
+  Toastify.defaults = {
+    oldestFirst: true,
+    text: "Toastify is awesome!",
+    node: undefined,
+    duration: 3000,
+    selector: undefined,
+    callback: function () {
+    },
+    destination: undefined,
+    newWindow: false,
+    close: false,
+    gravity: "toastify-top",
+    positionLeft: false,
+    position: '',
+    backgroundColor: '',
+    avatar: "",
+    className: "",
+    stopOnFocus: true,
+    onClick: function () {
+    },
+    offset: {x: 0, y: 0},
+    escapeMarkup: true,
+    ariaLive: 'polite',
+    style: {background: ''}
+  };
+
+  // Defining the prototype of the object
+  Toastify.lib = Toastify.prototype = {
+    toastify: version,
+
+    constructor: Toastify,
+
+    // Initializing the object with required parameters
+    init: function(options) {
+      // Verifying and validating the input object
+      if (!options) {
+        options = {};
+      }
+
+      // Creating the options object
+      this.options = {};
+
+      this.toastElement = null;
+
+      // Validating the options
+      this.options.text = options.text || Toastify.defaults.text; // Display message
+      this.options.node = options.node || Toastify.defaults.node;  // Display content as node
+      this.options.duration = options.duration === 0 ? 0 : options.duration || Toastify.defaults.duration; // Display duration
+      this.options.selector = options.selector || Toastify.defaults.selector; // Parent selector
+      this.options.callback = options.callback || Toastify.defaults.callback; // Callback after display
+      this.options.destination = options.destination || Toastify.defaults.destination; // On-click destination
+      this.options.newWindow = options.newWindow || Toastify.defaults.newWindow; // Open destination in new window
+      this.options.close = options.close || Toastify.defaults.close; // Show toast close icon
+      this.options.gravity = options.gravity === "bottom" ? "toastify-bottom" : Toastify.defaults.gravity; // toast position - top or bottom
+      this.options.positionLeft = options.positionLeft || Toastify.defaults.positionLeft; // toast position - left or right
+      this.options.position = options.position || Toastify.defaults.position; // toast position - left or right
+      this.options.backgroundColor = options.backgroundColor || Toastify.defaults.backgroundColor; // toast background color
+      this.options.avatar = options.avatar || Toastify.defaults.avatar; // img element src - url or a path
+      this.options.className = options.className || Toastify.defaults.className; // additional class names for the toast
+      this.options.stopOnFocus = options.stopOnFocus === undefined ? Toastify.defaults.stopOnFocus : options.stopOnFocus; // stop timeout on focus
+      this.options.onClick = options.onClick || Toastify.defaults.onClick; // Callback after click
+      this.options.offset = options.offset || Toastify.defaults.offset; // toast offset
+      this.options.escapeMarkup = options.escapeMarkup !== undefined ? options.escapeMarkup : Toastify.defaults.escapeMarkup;
+      this.options.ariaLive = options.ariaLive || Toastify.defaults.ariaLive;
+      this.options.style = options.style || Toastify.defaults.style;
+      if(options.backgroundColor) {
+        this.options.style.background = options.backgroundColor;
+      }
+
+      // Returning the current object for chaining functions
+      return this;
+    },
+
+    // Building the DOM element
+    buildToast: function() {
+      // Validating if the options are defined
+      if (!this.options) {
+        throw "Toastify is not initialized";
+      }
+
+      // Creating the DOM object
+      var divElement = document.createElement("div");
+      divElement.className = "toastify on " + this.options.className;
+
+      // Positioning toast to left or right or center
+      if (!!this.options.position) {
+        divElement.className += " toastify-" + this.options.position;
+      } else {
+        // To be depreciated in further versions
+        if (this.options.positionLeft === true) {
+          divElement.className += " toastify-left";
+          console.warn('Property `positionLeft` will be depreciated in further versions. Please use `position` instead.')
+        } else {
+          // Default position
+          divElement.className += " toastify-right";
+        }
+      }
+
+      // Assigning gravity of element
+      divElement.className += " " + this.options.gravity;
+
+      if (this.options.backgroundColor) {
+        // This is being deprecated in favor of using the style HTML DOM property
+        console.warn('DEPRECATION NOTICE: "backgroundColor" is being deprecated. Please use the "style.background" property.');
+      }
+
+      // Loop through our style object and apply styles to divElement
+      for (var property in this.options.style) {
+        divElement.style[property] = this.options.style[property];
+      }
+
+      // Announce the toast to screen readers
+      if (this.options.ariaLive) {
+        divElement.setAttribute('aria-live', this.options.ariaLive)
+      }
+
+      // Adding the toast message/node
+      if (this.options.node && this.options.node.nodeType === Node.ELEMENT_NODE) {
+        // If we have a valid node, we insert it
+        divElement.appendChild(this.options.node)
+      } else {
+        if (this.options.escapeMarkup) {
+          divElement.innerText = this.options.text;
+        } else {
+          divElement.innerHTML = this.options.text;
+        }
+
+        if (this.options.avatar !== "") {
+          var avatarElement = document.createElement("img");
+          avatarElement.src = this.options.avatar;
+
+          avatarElement.className = "toastify-avatar";
+
+          if (this.options.position == "left" || this.options.positionLeft === true) {
+            // Adding close icon on the left of content
+            divElement.appendChild(avatarElement);
+          } else {
+            // Adding close icon on the right of content
+            divElement.insertAdjacentElement("afterbegin", avatarElement);
+          }
+        }
+      }
+
+      // Adding a close icon to the toast
+      if (this.options.close === true) {
+        // Create a span for close element
+        var closeElement = document.createElement("button");
+        closeElement.type = "button";
+        closeElement.setAttribute("aria-label", "Close");
+        closeElement.className = "toast-close";
+        closeElement.innerHTML = "&#10006;";
+
+        // Triggering the removal of toast from DOM on close click
+        closeElement.addEventListener(
+          "click",
+          function(event) {
+            event.stopPropagation();
+            this.removeElement(this.toastElement);
+            window.clearTimeout(this.toastElement.timeOutValue);
+          }.bind(this)
+        );
+
+        //Calculating screen width
+        var width = window.innerWidth > 0 ? window.innerWidth : screen.width;
+
+        // Adding the close icon to the toast element
+        // Display on the right if screen width is less than or equal to 360px
+        if ((this.options.position == "left" || this.options.positionLeft === true) && width > 360) {
+          // Adding close icon on the left of content
+          divElement.insertAdjacentElement("afterbegin", closeElement);
+        } else {
+          // Adding close icon on the right of content
+          divElement.appendChild(closeElement);
+        }
+      }
+
+      // Clear timeout while toast is focused
+      if (this.options.stopOnFocus && this.options.duration > 0) {
+        var self = this;
+        // stop countdown
+        divElement.addEventListener(
+          "mouseover",
+          function(event) {
+            window.clearTimeout(divElement.timeOutValue);
+          }
+        )
+        // add back the timeout
+        divElement.addEventListener(
+          "mouseleave",
+          function() {
+            divElement.timeOutValue = window.setTimeout(
+              function() {
+                // Remove the toast from DOM
+                self.removeElement(divElement);
+              },
+              self.options.duration
+            )
+          }
+        )
+      }
+
+      // Adding an on-click destination path
+      if (typeof this.options.destination !== "undefined") {
+        divElement.addEventListener(
+          "click",
+          function(event) {
+            event.stopPropagation();
+            if (this.options.newWindow === true) {
+              window.open(this.options.destination, "_blank");
+            } else {
+              window.location = this.options.destination;
+            }
+          }.bind(this)
+        );
+      }
+
+      if (typeof this.options.onClick === "function" && typeof this.options.destination === "undefined") {
+        divElement.addEventListener(
+          "click",
+          function(event) {
+            event.stopPropagation();
+            this.options.onClick();
+          }.bind(this)
+        );
+      }
+
+      // Adding offset
+      if(typeof this.options.offset === "object") {
+
+        var x = getAxisOffsetAValue("x", this.options);
+        var y = getAxisOffsetAValue("y", this.options);
+
+        var xOffset = this.options.position == "left" ? x : "-" + x;
+        var yOffset = this.options.gravity == "toastify-top" ? y : "-" + y;
+
+        divElement.style.transform = "translate(" + xOffset + "," + yOffset + ")";
+
+      }
+
+      // Returning the generated element
+      return divElement;
+    },
+
+    // Displaying the toast
+    showToast: function() {
+      // Creating the DOM object for the toast
+      this.toastElement = this.buildToast();
+
+      // Getting the root element to with the toast needs to be added
+      var rootElement;
+      if (typeof this.options.selector === "string") {
+        rootElement = document.getElementById(this.options.selector);
+      } else if (this.options.selector instanceof HTMLElement || (typeof ShadowRoot !== 'undefined' && this.options.selector instanceof ShadowRoot)) {
+        rootElement = this.options.selector;
+      } else {
+        rootElement = document.body;
+      }
+
+      // Validating if root element is present in DOM
+      if (!rootElement) {
+        throw "Root element is not defined";
+      }
+
+      // Adding the DOM element
+      var elementToInsert = Toastify.defaults.oldestFirst ? rootElement.firstChild : rootElement.lastChild;
+      rootElement.insertBefore(this.toastElement, elementToInsert);
+
+      // Repositioning the toasts in case multiple toasts are present
+      Toastify.reposition();
+
+      if (this.options.duration > 0) {
+        this.toastElement.timeOutValue = window.setTimeout(
+          function() {
+            // Remove the toast from DOM
+            this.removeElement(this.toastElement);
+          }.bind(this),
+          this.options.duration
+        ); // Binding `this` for function invocation
+      }
+
+      // Supporting function chaining
+      return this;
+    },
+
+    hideToast: function() {
+      if (this.toastElement.timeOutValue) {
+        clearTimeout(this.toastElement.timeOutValue);
+      }
+      this.removeElement(this.toastElement);
+    },
+
+    // Removing the element from the DOM
+    removeElement: function(toastElement) {
+      // Hiding the element
+      // toastElement.classList.remove("on");
+      toastElement.className = toastElement.className.replace(" on", "");
+
+      // Removing the element from DOM after transition end
+      window.setTimeout(
+        function() {
+          // remove options node if any
+          if (this.options.node && this.options.node.parentNode) {
+            this.options.node.parentNode.removeChild(this.options.node);
+          }
+
+          // Remove the element from the DOM, only when the parent node was not removed before.
+          if (toastElement.parentNode) {
+            toastElement.parentNode.removeChild(toastElement);
+          }
+
+          // Calling the callback function
+          this.options.callback.call(toastElement);
+
+          // Repositioning the toasts again
+          Toastify.reposition();
+        }.bind(this),
+        400
+      ); // Binding `this` for function invocation
+    },
+  };
+
+  // Positioning the toasts on the DOM
+  Toastify.reposition = function() {
+
+    // Top margins with gravity
+    var topLeftOffsetSize = {
+      top: 15,
+      bottom: 15,
+    };
+    var topRightOffsetSize = {
+      top: 15,
+      bottom: 15,
+    };
+    var offsetSize = {
+      top: 15,
+      bottom: 15,
+    };
+
+    // Get all toast messages on the DOM
+    var allToasts = document.getElementsByClassName("toastify");
+
+    var classUsed;
+
+    // Modifying the position of each toast element
+    for (var i = 0; i < allToasts.length; i++) {
+      // Getting the applied gravity
+      if (containsClass(allToasts[i], "toastify-top") === true) {
+        classUsed = "toastify-top";
+      } else {
+        classUsed = "toastify-bottom";
+      }
+
+      var height = allToasts[i].offsetHeight;
+      classUsed = classUsed.substr(9, classUsed.length-1)
+      // Spacing between toasts
+      var offset = 15;
+
+      var width = window.innerWidth > 0 ? window.innerWidth : screen.width;
+
+      // Show toast in center if screen with less than or equal to 360px
+      if (width <= 360) {
+        // Setting the position
+        allToasts[i].style[classUsed] = offsetSize[classUsed] + "px";
+
+        offsetSize[classUsed] += height + offset;
+      } else {
+        if (containsClass(allToasts[i], "toastify-left") === true) {
+          // Setting the position
+          allToasts[i].style[classUsed] = topLeftOffsetSize[classUsed] + "px";
+
+          topLeftOffsetSize[classUsed] += height + offset;
+        } else {
+          // Setting the position
+          allToasts[i].style[classUsed] = topRightOffsetSize[classUsed] + "px";
+
+          topRightOffsetSize[classUsed] += height + offset;
+        }
+      }
+    }
+
+    // Supporting function chaining
+    return this;
+  };
+
+  // Helper function to get offset.
+  function getAxisOffsetAValue(axis, options) {
+
+    if(options.offset[axis]) {
+      if(isNaN(options.offset[axis])) {
+        return options.offset[axis];
+      }
+      else {
+        return options.offset[axis] + 'px';
+      }
+    }
+
+    return '0px';
+
+  }
+
+  function containsClass(elem, yourClass) {
+    if (!elem || typeof yourClass !== "string") {
+      return false;
+    } else if (
+      elem.className &&
+      elem.className
+        .trim()
+        .split(/\s+/gi)
+        .indexOf(yourClass) > -1
+    ) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  // Setting up the prototype for the init object
+  Toastify.lib.init.prototype = Toastify.lib;
+
+  // Returning the Toastify function to be assigned to the window object/module
+  return Toastify;
+});
+
+</script><script>
+
+(function(){
+'use strict';
+const q=s=>document.querySelector(s), node=makeNode;
+const keys={custom:'genesis.protocols.v1',focus:'genesis.focus.v1',alerts:'genesis.sentinel.v1',prefs:'genesis.sentinel.prefs.v1'};
+function read(k,f){try{const raw=localStorage.getItem(k);return raw===null?f:JSON.parse(raw)}catch{return f}}
+function write(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
+function notice(text){if(q('#sentinelPopups').checked&&typeof Toastify==='function'){Toastify({text:String(text),duration:6500,close:true,gravity:'bottom',position:'right',className:'genesis-toast',escapeMarkup:true,style:{background:'#12283c'}}).showToast()}}
+const labels={brief:'Daily briefing',tasks:'Open priorities',today:'Today’s appointments',tomorrow:'Tomorrow’s priorities',done:'Completed today',notes:'Open notes',projects:'Connected project links',focus:'Start focus timer',calendar:'Open calendar',alerts:'Review alerts'};
+const builtin=[
+{id:'morning',name:'Morning',steps:['brief','today','tasks','alerts']},
+{id:'work',name:'Work',steps:['tasks','projects','today']},
+{id:'focus',name:'Focus',steps:['tasks','focus']},
+{id:'learning',name:'Learning',steps:['notes','tasks','focus']},
+{id:'shutdown',name:'Shutdown',steps:['done','tomorrow','brief']}
+];
+function validStep(x){return typeof x==='string'&&(Object.hasOwn(labels,x)||(x.startsWith('project:')&&x.length<=300))}
+let saved=read(keys.custom,[]);if(!Array.isArray(saved))saved=[];let custom=saved.filter(x=>x&&typeof x.id==='string'&&x.id.startsWith('custom-')&&typeof x.name==='string'&&Array.isArray(x.steps)).map(x=>({id:x.id,name:x.name,steps:x.steps.filter(validStep).slice(0,12)})).filter(x=>x.steps.length);
+let prefs=read(keys.prefs,{popups:true});q('#sentinelPopups').checked=prefs?.popups!==false;
+function list(){return [...builtin,...custom]}
+function title(s){return labels[s]||(s.startsWith('project:')?'Project: '+s.slice(8):'Unknown step')}
+function makeButton(text,fn,cls=''){const b=node('button',cls,text);b.type='button';b.onclick=fn;return b}
+function scroll(id){q('#'+id).scrollIntoView({behavior:'smooth',block:'start'})}
+function safeProject(p){return p&&typeof p[3]==='string'&&/^https?:\/\//i.test(p[3])}
+function projectLink(p){const a=node('a','button',p[0]+' ↗');a.href=p[3];a.target='_blank';a.rel='noopener noreferrer';return a}
+let focus=read(keys.focus,null);if(!focus||typeof focus!=='object'||typeof focus.id!=='string'||!Number.isFinite(focus.seconds)||focus.seconds<=0||focus.seconds>5400||!['running','paused','done'].includes(focus.state)||!Number.isFinite(focus.endsAt))focus=null;
+const duration=q('#focusDuration');
+function focusRemaining(){return !focus?Number(duration.value)*60:focus.state==='running'?Math.max(0,Math.ceil((focus.endsAt-Date.now())/1000)):focus.state==='paused'?Math.max(0,focus.seconds):0}
+function updateFocus(){const n=focusRemaining();q('#focusClock').textContent=String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');q('#focusStart').textContent=focus?.state==='running'?'Pause':focus?.state==='paused'?'Resume':'Start';q('#focusState').textContent=focus?.state==='running'?'Focus session active':focus?.state==='paused'?'Paused':focus?.state==='done'?'Session complete':'Ready for focus';duration.disabled=focus?.state==='running'||focus?.state==='paused';q('#focusReset').disabled=!focus}
+function saveFocus(){if(!write(keys.focus,focus))q('#focusState').textContent='Unable to save timer in this browser.'}
+function startFocus(){if(focus?.state==='running'||focus?.state==='paused')return false;const seconds=Number(duration.value)*60;focus={id:plannerId(),state:'running',seconds,endsAt:Date.now()+seconds*1000};saveFocus();updateFocus();return true}
+q('#focusStart').onclick=()=>{if(focus?.state==='running'){focus.seconds=focusRemaining();focus.state='paused';saveFocus()}else if(focus?.state==='paused'){focus.endsAt=Date.now()+focus.seconds*1000;focus.state='running';saveFocus()}else startFocus();updateFocus()};
+q('#focusReset').onclick=()=>{focus=null;saveFocus();updateFocus();scanAlerts()};duration.onchange=updateFocus;
+function tomorrow(){const d=new Date(sastParts().date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+1);return d.toISOString().slice(0,10)}
+function eventText(items){return items.length?items.slice(0,7).map(i=>(i.time?i.time+' · ':'')+i.title).join('\n'):'No entries scheduled.'}
+function taskText(items){return items.length?items.slice(0,7).map(i=>i.title+(i.priority==='high'?' · high priority':'')).join('\n'):'No tasks.'}
+function runProtocol(p){const result=q('#protocolResult');result.replaceChildren();result.hidden=false;result.append(node('h4','',p.name+' protocol'));
+const today=sastParts().date,open=orderedTasks(openTasks());
+for(const s of p.steps){const r=node('div','result-row');r.append(node('strong','',title(s)));let value='',jump='',links=[];
+switch(s){case 'brief':value=plannerBriefing();jump='daily';break;case 'tasks':value=taskText(open);jump='tasks';break;case 'today':value=eventText(plannerItems.filter(i=>i.kind==='event'&&i.date===today).sort((a,b)=>(a.time||'').localeCompare(b.time||'')));jump='agenda';break;case 'tomorrow':value=taskText(open.filter(i=>i.date===tomorrow()));jump='calendar';break;case 'done':value=taskText(listTasks().filter(i=>i.done&&i.completedDate===today));jump='tasks';break;case 'notes':value=plannerItems.filter(i=>i.kind==='note').length+' saved notes';jump='notes';break;case 'projects':links=projects.filter(safeProject);value=links.length?links.length+' connected projects ready to launch.':'No projects connected yet.';jump='modules';break;case 'focus':value=startFocus()?'Focus timer started.':'Existing focus session kept.';break;case 'calendar':value='Review and schedule your activities.';jump='calendar';break;case 'alerts':value=q('#sentinelCount').textContent+' active reminders';jump='sentinel';break;default:if(s.startsWith('project:')){const name=s.slice(8),p=projects.find(x=>x[0]===name);if(safeProject(p)){links=[p];value='Ready to launch.'}else value='Project is not connected or has been renamed.';jump='modules'}}
+r.append(node('p','',value));if(jump||links.length){const a=node('div','result-links');if(jump)a.append(makeButton('View',()=>scroll(jump)));links.forEach(p=>a.append(projectLink(p)));r.append(a)}result.append(r)}
+q('#protocolStatus').textContent='Last run: '+p.name+' · '+currentTime();write('genesis.protocol.last.v1',{name:p.name,at:Date.now()});scroll('protocols');notice(p.name+' protocol ready.');return p.name+' protocol is ready. Review the results in Protocol Engine.'}
+const last=read('genesis.protocol.last.v1',null);if(last&&typeof last.name==='string'&&Number.isFinite(last.at)){const dt=new Date(last.at);q('#protocolStatus').textContent='Last run: '+last.name+' · '+dt.toLocaleString('en-ZA',{timeZone:'Africa/Johannesburg',dateStyle:'short',timeStyle:'short'})}
+function renderProtocols(){const target=q('#protocolList');target.replaceChildren();for(const p of list()){const card=node('div','proto-card');card.append(node('strong','',p.name+' protocol'),node('small','',p.steps.map(title).join(' · ')));const actions=node('div','row');actions.append(makeButton('Run',()=>{const message=runProtocol(p);feedback(message)},'primary'),makeButton(p.id.startsWith('custom-')?'Edit':'Customize',()=>openEditor(p)));card.append(actions);target.append(card)}}
+let editingId=null,draft=[];
+function openEditor(p){editingId=p?.id.startsWith('custom-')?p.id:null;draft=p?[...p.steps]:[];q('#protocolEditorTitle').textContent=editingId?'Edit protocol':'Create protocol';q('#protocolName').value=p?(editingId?p.name:p.name+' custom'):'';q('#protocolDelete').hidden=!editingId;q('#protocolError').hidden=true;const select=q('#protocolStep');select.replaceChildren();for(const [key,val] of Object.entries(labels)){const op=node('option','',val);op.value=key;select.append(op)}for(const project of projects){const op=node('option','', 'Project: '+project[0]);op.value='project:'+project[0];select.append(op)}drawDraft();q('#protocolDialog').showModal()}
+function drawDraft(){const target=q('#protocolSteps');target.replaceChildren();if(!draft.length)emptyList(target,'Add actions in the order they should run.');draft.forEach((s,i)=>{const row=node('div','step-row');row.append(node('span','',title(s)));const up=makeButton('↑',()=>{[draft[i-1],draft[i]]=[draft[i],draft[i-1]];drawDraft()}),down=makeButton('↓',()=>{[draft[i+1],draft[i]]=[draft[i],draft[i+1]];drawDraft()});up.disabled=i===0;down.disabled=i===draft.length-1;up.setAttribute('aria-label','Move '+title(s)+' up');down.setAttribute('aria-label','Move '+title(s)+' down');row.append(up,down,makeButton('Remove',()=>{draft.splice(i,1);drawDraft()}));target.append(row)});q('#protocolAddStep').disabled=draft.length>=12}
+q('#protocolNew').onclick=()=>openEditor();q('#protocolCancel').onclick=()=>q('#protocolDialog').close();q('#protocolAddStep').onclick=()=>{const s=q('#protocolStep').value;if(validStep(s)&&draft.length<12){draft.push(s);drawDraft()}};
+function editorError(text){q('#protocolError').textContent=text;q('#protocolError').hidden=false}
+q('#protocolForm').onsubmit=e=>{e.preventDefault();const name=q('#protocolName').value.trim().replace(/\s+protocol$/i,'').trim();if(!name||!draft.length){editorError('Enter a name and add at least one action.');return}if(list().some(x=>x.name.toLowerCase()===name.toLowerCase()&&x.id!==editingId)){editorError('Choose a different protocol name.');return}const p={id:editingId||'custom-'+plannerId(),name,steps:[...draft]},next=editingId?custom.map(x=>x.id===editingId?p:x):[...custom,p];if(!write(keys.custom,next)){editorError('Browser storage unavailable. Changes were not saved.');return}custom=next;renderProtocols();q('#protocolDialog').close();notice('Protocol saved.')};
+q('#protocolDelete').onclick=()=>{if(!editingId||!confirm('Delete this custom protocol?'))return;const next=custom.filter(x=>x.id!==editingId);if(!write(keys.custom,next)){editorError('Could not delete the protocol.');return}custom=next;renderProtocols();q('#protocolDialog').close()};
+let alertState=read(keys.alerts,{});if(!alertState||typeof alertState!=='object'||Array.isArray(alertState))alertState={};
+const timestamp=()=>Date.now();
+function alertItems(){const now=sastParts(),today=now.date,time=Date.now(),out=[];
+for(const t of orderedTasks(openTasks())){if(t.date&&t.date<=today)out.push({key:'task:'+t.id+':'+t.date+':'+today,title:t.title,label:t.date<today?'Overdue · '+dayLabel(t.date):'Task due today',kind:'task',id:t.id,overdue:t.date<today})}
+for(const e of plannerItems.filter(i=>i.kind==='event'&&i.date&&i.time)){const ms=Date.parse(e.date+'T'+e.time+':00+02:00')-time;if(ms>=-60000&&ms<=900000)out.push({key:'event:'+e.id+':'+e.date+':'+e.time,title:e.title,label:ms<=0?'Appointment now':'Appointment in '+Math.ceil(ms/60000)+' min · '+e.time+' SAST',kind:'event',id:e.id})}
+if(focus?.state==='done')out.push({key:'focus:'+focus.id,title:'Focus session complete',label:'Timer finished',kind:'focus'});
+return out}
+function stateFor(key){return Object.hasOwn(alertState,key)?alertState[key]:null}
+function storeAlerts(){const cutoff=timestamp()-7*86400000;alertState=Object.fromEntries(Object.entries(alertState).filter(([k,v])=>v&&v.time>=cutoff).sort((a,b)=>b[1].time-a[1].time).slice(0,700));write(keys.alerts,alertState)}
+function dismiss(item){alertState[item.key]={time:timestamp(),dismissed:true};storeAlerts();scanAlerts()}
+function scanAlerts(){const all=alertItems(),visible=all.filter(x=>!stateFor(x.key)?.dismissed),fresh=visible.filter(x=>!stateFor(x.key)?.notified);q('#sentinelCount').textContent=String(visible.length);const target=q('#sentinelList');target.replaceChildren();for(const a of visible.slice(0,20)){const row=node('div','alert-entry'+(a.overdue?' overdue':'')),body=node('div','alert-body');body.append(node('strong','',a.title),node('small','',a.label));row.append(node('i','signal'),body,makeButton('Open',()=>a.kind==='focus'?scroll('protocols'):openPlannerEditor(a.kind,a.id)),makeButton('Dismiss',()=>dismiss(a)));target.append(row)}if(!visible.length)emptyList(target,'All clear. No reminders right now.');if(visible.length>20)target.append(node('div','planner-empty','+'+(visible.length-20)+' more active reminders'));
+if(fresh.length&&q('#sentinelPopups').checked){notice(fresh.length===1?fresh[0].title+' — '+fresh[0].label:fresh.length+' reminders in Sentinel.');for(const x of fresh)alertState[x.key]={time:timestamp(),notified:true};storeAlerts()}}
+q('#sentinelPopups').onchange=()=>{write(keys.prefs,{popups:q('#sentinelPopups').checked});if(q('#sentinelPopups').checked)scanAlerts()};q('#sentinelTest').onclick=()=>{if(q('#sentinelPopups').checked)notice('Sentinel online. Notifications are working.');else q('#sentinelStatus').textContent='Enable pop-up alerts to test them.'};
+const priorRender=renderPlanner;renderPlanner=function(){priorRender();scanAlerts()};
+function tickFocus(){if(focus?.state==='running'&&focusRemaining()===0){focus.state='done';focus.seconds=0;saveFocus();scanAlerts()}updateFocus()}
+setInterval(tickFocus,1000);setInterval(scanAlerts,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){tickFocus();scanAlerts()}});
+window.addEventListener('storage',e=>{if(e.key===keys.alerts){alertState=read(keys.alerts,{});scanAlerts()}if(e.key===keys.focus){focus=read(keys.focus,null);tickFocus()}});
+window.genesisProtocolCatalog=()=>[...list().map(p=>({title:p.name+' protocol',detail:'run initiate '+p.steps.map(title).join(' '),type:'Protocol',run:()=>{feedback(runProtocol(p))}})),{title:'Sentinel alerts',detail:'notifications reminders overdue',type:'Module',run:()=>scroll('sentinel')},{title:'Create protocol',detail:'build a custom routine',type:'Command',run:()=>openEditor()}];
+const priorCommand=plannerCommand;plannerCommand=function(word,raw){if(['show protocols','protocols','protocol engine'].includes(word)){scroll('protocols');respond('Here are your protocols.');return true}if(['show alerts','show notifications','sentinel','alerts'].includes(word)){scroll('sentinel');respond(q('#sentinelCount').textContent+' active reminders.');return true}if(['create protocol','new protocol','add protocol'].includes(word)){openEditor();respond('The protocol builder is ready.');return true}if(['start focus','start focus timer'].includes(word)){startFocus();scroll('protocols');respond('Your focus timer is ready.');return true}const match=word.match(/^(?:initiate|run|activate|start)\s+(?:the\s+)?(.+?)(?:\s+protocol)?$/);if(match){const p=list().find(x=>x.name.toLowerCase()===match[1].toLowerCase());if(p){respond(runProtocol(p));return true}}return priorCommand(word,raw)};
+renderProtocols();tickFocus();scanAlerts();
 })();
 
 </script></body></html>
